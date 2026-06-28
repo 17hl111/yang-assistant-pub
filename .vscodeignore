@@ -1,0 +1,74 @@
+# ----------------------------
+# OS / macOS cruft
+# ----------------------------
+**/.DS_Store
+__MACOSX/**
+
+# ----------------------------
+# Git / repo metadata (zip 里确实存在 .git/)
+# ----------------------------
+.git/**
+.gitattributes
+.gitignore
+
+# ----------------------------
+# VS Code dev files
+# ----------------------------
+.vscode/**
+.vscode-test.mjs
+
+# ----------------------------
+# TypeScript source + build config (发布不需要)
+# ----------------------------
+src/**
+**/*.ts
+tsconfig.json
+webpack.config.js
+eslint.config.mjs
+
+# ----------------------------
+# Dev docs / quickstart
+# ----------------------------
+vsc-extension-quickstart.md
+
+# ----------------------------
+# Local build artifacts
+# ----------------------------
+**/*.vsix
+yang-lint-ext-*.vsix
+
+# ----------------------------
+# Large / irrelevant assets in你的项目根目录
+# ----------------------------
+*.zip
+src.zip
+src 2.zip
+src 3.zip
+src 4.zip
+*.docx
+*.xlsx
+
+# sample / test files in repo root
+sample.py
+test.yang
+no-stricter-update.yang
+
+# ----------------------------
+# Optional: reduce package size
+# Keep JS, drop sourcemaps
+# ----------------------------
+out/**/*.map
+
+# ----------------------------
+# Python cache (oas_generator需要保留，但缓存不需要)
+# ----------------------------
+oas_generator/**/__pycache__/**
+oas_generator/**/*.pyc
+oas_generator/**/*.pyo
+oas_generator/**/.pytest_cache/**
+
+
+yang_diff_rag-1.0.0-py3-none-any.whl
+
+# Keep the lightweight comparator plugin bundled with the extension
+!yang_comparator_lite-1.0.0-py3-none-any.whl

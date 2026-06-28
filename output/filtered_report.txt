@@ -1,0 +1,120 @@
+2024-06-01
+  1. (revision added)
+     1.1 attribute added: ['description'] -> Updated version with new extensions:
+        - Added ep:endpoint extension
+        - Added privileges extension
+        - Added oc-ext:regexp-posix extension
+        - Modified some standard statements
+     1.2 attribute added: ['name'] -> 2024-06-01
+ietf-endpoint
+  1. (import added)
+     1.1 attribute added: ['name'] -> ietf-endpoint
+     1.2 attribute added: ['prefix'] -> ep
+ietf-privileges
+  1. (import added)
+     1.1 attribute added: ['name'] -> ietf-privileges
+     1.2 attribute added: ['prefix'] -> pr
+interface-stats/packets-error
+  2. (leaf added)
+     2.1 attribute added: ['default'] -> 0
+     2.2 attribute added: ['description'] -> Number of packets with errors
+     2.3 attribute added: ['name'] -> packets-error
+interface-stats/packets-error/uint64
+  3. (type added)
+     3.1 attribute added: ['name'] -> uint64
+mac-address-config
+  1. (container changed)
+     1.1 attribute changed: ['description'] -> MAC address configuration with extended format support (was MAC address configuration)
+mac-address-config/mac-address
+  2. (leaf changed)
+     2.1 attribute changed: ['description'] -> MAC address in standard or dot notation format (was Standard MAC address format (XX:XX:XX:XX:XX:XX))
+mac-address-config/mac-address/string
+  3. (type changed)
+     3.1 constraint deleted: ['pattern'] -> [0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}
+     3.2 constraint added: ['regexp-posix'] -> ^[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}$|^[0-9A-Fa-f]{4}(\.[0-9A-Fa-f]{4}){2}$
+mac-address-config/vendor-oui
+  2. (leaf added)
+     2.1 attribute added: ['description'] -> 24-bit Organizationally Unique Identifier
+     2.2 attribute added: ['name'] -> vendor-oui
+mac-address-config/vendor-oui/string
+  3. (type added)
+     3.1 attribute added: ['name'] -> string
+     3.2 constraint added: ['pattern'] -> [0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){2}
+network-config
+  1. (container changed)
+     1.1 attribute changed: ['description'] -> Network configuration with endpoint extension (was Network configuration)
+     1.2 attribute added: ['endpoint'] -> /ip_net_to_media_table2
+openconfig-extensions
+  1. (import added)
+     1.1 attribute added: ['name'] -> openconfig-extensions
+     1.2 attribute added: ['prefix'] -> oc-ext
+port-range
+  1. (container changed)
+     1.1 attribute changed: ['description'] -> Port range configuration with stricter validation (was Port range configuration)
+port-range/end-port
+  2. (leaf changed)
+     2.1 attribute changed: ['description'] -> Ending port number - minimum range of 10 ports required (was Ending port number)
+     2.2 constraint changed: ['must'] -> . >= ../start-port + 10 (was . >= ../start-port)
+port-range/start-port
+  2. (leaf changed)
+     2.1 constraint added: ['must'] -> . > 0
+service-limits
+  1. (container changed)
+     1.1 attribute changed: ['description'] -> Service resource limits with tighter constraints (was Service resource limits)
+service-limits/burst-limit
+  2. (leaf added)
+     2.1 attribute added: ['default'] -> 50
+     2.2 attribute added: ['description'] -> Maximum burst connections allowed
+     2.3 attribute added: ['name'] -> burst-limit
+     2.4 constraint added: ['range'] -> 10..1000
+service-limits/burst-limit/uint32
+  3. (type added)
+     3.1 attribute added: ['name'] -> uint32
+service-limits/max-connections
+  2. (leaf changed)
+     2.1 attribute changed: ['description'] -> Maximum number of connections - reduced limit (was Maximum number of connections)
+     2.2 constraint changed: ['range'] -> 1..500 (was 1..1000)
+service-limits/timeout
+  2. (leaf changed)
+     2.1 attribute changed: ['default'] -> 60 (was 30)
+     2.2 attribute changed: ['description'] -> Connection timeout - increased default (was Connection timeout)
+system-monitoring
+  1. (container added)
+     1.1 attribute added: ['description'] -> System monitoring and alerts
+     1.2 attribute added: ['name'] -> system-monitoring
+system-monitoring/cpu-threshold
+  2. (leaf added)
+     2.1 attribute added: ['default'] -> 80
+     2.2 attribute added: ['description'] -> CPU usage threshold for alerts
+     2.3 attribute added: ['name'] -> cpu-threshold
+     2.4 attribute added: ['units'] -> percent
+     2.5 constraint added: ['must'] -> . < 100
+system-monitoring/cpu-threshold/uint8
+  3. (type added)
+     3.1 attribute added: ['name'] -> uint8
+     3.2 constraint added: ['range'] -> 0..100
+system-monitoring/memory-threshold
+  2. (leaf added)
+     2.1 attribute added: ['default'] -> 90
+     2.2 attribute added: ['description'] -> Memory usage threshold for alerts
+     2.3 attribute added: ['name'] -> memory-threshold
+     2.4 attribute added: ['units'] -> percent
+     2.5 constraint added: ['must'] -> . < 100
+system-monitoring/memory-threshold/uint8
+  3. (type added)
+     3.1 attribute added: ['name'] -> uint8
+     3.2 constraint added: ['range'] -> 0..100
+user
+  1. (list changed)
+     1.1 attribute changed: ['description'] -> User accounts with access privileges (was User accounts)
+     1.2 attribute added: ['privileges'] -> create delete
+user/created-at
+  2. (leaf added)
+     2.1 attribute added: ['description'] -> Account creation timestamp
+     2.2 attribute added: ['name'] -> created-at
+user/created-at/string
+  3. (type added)
+     3.1 attribute added: ['name'] -> string
+user/role/enumeration/readonly
+  4. (enum added)
+     4.1 attribute added: ['name'] -> readonly

@@ -1,0 +1,622 @@
+{
+  "compatible": [
+    {
+      "level": "4.",
+      "path": "user/role/enumeration/readonly",
+      "keyword": "enum",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "4.1",
+          "action": "added",
+          "attribute": "name",
+          "value": "readonly"
+        }
+      ]
+    },
+    {
+      "level": "3.",
+      "path": "user/created-at/string",
+      "keyword": "type",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "3.1",
+          "action": "added",
+          "attribute": "name",
+          "value": "string"
+        }
+      ]
+    },
+    {
+      "level": "3.",
+      "path": "system-monitoring/memory-threshold/uint8",
+      "keyword": "type",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "3.1",
+          "action": "added",
+          "attribute": "name",
+          "value": "uint8"
+        }
+      ],
+      "constraints": [
+        {
+          "level": "3.2",
+          "action": "added",
+          "constraint": "range",
+          "value": "0..100"
+        }
+      ]
+    },
+    {
+      "level": "3.",
+      "path": "system-monitoring/cpu-threshold/uint8",
+      "keyword": "type",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "3.1",
+          "action": "added",
+          "attribute": "name",
+          "value": "uint8"
+        }
+      ],
+      "constraints": [
+        {
+          "level": "3.2",
+          "action": "added",
+          "constraint": "range",
+          "value": "0..100"
+        }
+      ]
+    },
+    {
+      "level": "3.",
+      "path": "service-limits/burst-limit/uint32",
+      "keyword": "type",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "3.1",
+          "action": "added",
+          "attribute": "name",
+          "value": "uint32"
+        }
+      ]
+    },
+    {
+      "level": "3.",
+      "path": "mac-address-config/vendor-oui/string",
+      "keyword": "type",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "3.1",
+          "action": "added",
+          "attribute": "name",
+          "value": "string"
+        }
+      ],
+      "constraints": [
+        {
+          "level": "3.2",
+          "action": "added",
+          "constraint": "pattern",
+          "value": "[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){2}"
+        }
+      ]
+    },
+    {
+      "level": "3.",
+      "path": "mac-address-config/mac-address/string",
+      "keyword": "type",
+      "action": "deleted",
+      "constraints": [
+        {
+          "level": "3.1",
+          "action": "deleted",
+          "constraint": "pattern",
+          "value": "[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}"
+        }
+      ]
+    },
+    {
+      "level": "3.",
+      "path": "interface-stats/packets-error/uint64",
+      "keyword": "type",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "3.1",
+          "action": "added",
+          "attribute": "name",
+          "value": "uint64"
+        }
+      ]
+    },
+    {
+      "level": "2.",
+      "path": "user/created-at",
+      "keyword": "leaf",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "2.1",
+          "action": "added",
+          "attribute": "description",
+          "value": "Account creation timestamp"
+        },
+        {
+          "level": "2.2",
+          "action": "added",
+          "attribute": "name",
+          "value": "created-at"
+        }
+      ]
+    },
+    {
+      "level": "2.",
+      "path": "system-monitoring/memory-threshold",
+      "keyword": "leaf",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "2.1",
+          "action": "added",
+          "attribute": "default",
+          "value": "90"
+        },
+        {
+          "level": "2.2",
+          "action": "added",
+          "attribute": "description",
+          "value": "Memory usage threshold for alerts"
+        },
+        {
+          "level": "2.3",
+          "action": "added",
+          "attribute": "name",
+          "value": "memory-threshold"
+        },
+        {
+          "level": "2.4",
+          "action": "added",
+          "attribute": "units",
+          "value": "percent"
+        }
+      ]
+    },
+    {
+      "level": "2.",
+      "path": "system-monitoring/cpu-threshold",
+      "keyword": "leaf",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "2.1",
+          "action": "added",
+          "attribute": "default",
+          "value": "80"
+        },
+        {
+          "level": "2.2",
+          "action": "added",
+          "attribute": "description",
+          "value": "CPU usage threshold for alerts"
+        },
+        {
+          "level": "2.3",
+          "action": "added",
+          "attribute": "name",
+          "value": "cpu-threshold"
+        },
+        {
+          "level": "2.4",
+          "action": "added",
+          "attribute": "units",
+          "value": "percent"
+        }
+      ]
+    },
+    {
+      "level": "2.",
+      "path": "service-limits/timeout",
+      "keyword": "leaf",
+      "action": "changed",
+      "attributes": [
+        {
+          "level": "2.2",
+          "action": "changed",
+          "attribute": "description",
+          "new_value": "Connection timeout - increased default",
+          "old_value": "Connection timeout"
+        }
+      ]
+    },
+    {
+      "level": "2.",
+      "path": "service-limits/max-connections",
+      "keyword": "leaf",
+      "action": "changed",
+      "attributes": [
+        {
+          "level": "2.1",
+          "action": "changed",
+          "attribute": "description",
+          "new_value": "Maximum number of connections - reduced limit",
+          "old_value": "Maximum number of connections"
+        }
+      ]
+    },
+    {
+      "level": "2.",
+      "path": "service-limits/burst-limit",
+      "keyword": "leaf",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "2.1",
+          "action": "added",
+          "attribute": "default",
+          "value": "50"
+        },
+        {
+          "level": "2.2",
+          "action": "added",
+          "attribute": "description",
+          "value": "Maximum burst connections allowed"
+        },
+        {
+          "level": "2.3",
+          "action": "added",
+          "attribute": "name",
+          "value": "burst-limit"
+        }
+      ],
+      "constraints": [
+        {
+          "level": "2.4",
+          "action": "added",
+          "constraint": "range",
+          "value": "10..1000"
+        }
+      ]
+    },
+    {
+      "level": "2.",
+      "path": "port-range/end-port",
+      "keyword": "leaf",
+      "action": "changed",
+      "attributes": [
+        {
+          "level": "2.1",
+          "action": "changed",
+          "attribute": "description",
+          "new_value": "Ending port number - minimum range of 10 ports required",
+          "old_value": "Ending port number"
+        }
+      ]
+    },
+    {
+      "level": "2.",
+      "path": "mac-address-config/vendor-oui",
+      "keyword": "leaf",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "2.1",
+          "action": "added",
+          "attribute": "description",
+          "value": "24-bit Organizationally Unique Identifier"
+        },
+        {
+          "level": "2.2",
+          "action": "added",
+          "attribute": "name",
+          "value": "vendor-oui"
+        }
+      ]
+    },
+    {
+      "level": "2.",
+      "path": "mac-address-config/mac-address",
+      "keyword": "leaf",
+      "action": "changed",
+      "attributes": [
+        {
+          "level": "2.1",
+          "action": "changed",
+          "attribute": "description",
+          "new_value": "MAC address in standard or dot notation format",
+          "old_value": "Standard MAC address format (XX:XX:XX:XX:XX:XX)"
+        }
+      ]
+    },
+    {
+      "level": "2.",
+      "path": "interface-stats/packets-error",
+      "keyword": "leaf",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "2.1",
+          "action": "added",
+          "attribute": "default",
+          "value": "0"
+        },
+        {
+          "level": "2.2",
+          "action": "added",
+          "attribute": "description",
+          "value": "Number of packets with errors"
+        },
+        {
+          "level": "2.3",
+          "action": "added",
+          "attribute": "name",
+          "value": "packets-error"
+        }
+      ]
+    },
+    {
+      "level": "1.",
+      "path": "user",
+      "keyword": "list",
+      "action": "changed",
+      "attributes": [
+        {
+          "level": "1.1",
+          "action": "changed",
+          "attribute": "description",
+          "new_value": "User accounts with access privileges",
+          "old_value": "User accounts"
+        }
+      ]
+    },
+    {
+      "level": "1.",
+      "path": "system-monitoring",
+      "keyword": "container",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "1.1",
+          "action": "added",
+          "attribute": "description",
+          "value": "System monitoring and alerts"
+        },
+        {
+          "level": "1.2",
+          "action": "added",
+          "attribute": "name",
+          "value": "system-monitoring"
+        }
+      ]
+    },
+    {
+      "level": "1.",
+      "path": "service-limits",
+      "keyword": "container",
+      "action": "changed",
+      "attributes": [
+        {
+          "level": "1.1",
+          "action": "changed",
+          "attribute": "description",
+          "new_value": "Service resource limits with tighter constraints",
+          "old_value": "Service resource limits"
+        }
+      ]
+    },
+    {
+      "level": "1.",
+      "path": "port-range",
+      "keyword": "container",
+      "action": "changed",
+      "attributes": [
+        {
+          "level": "1.1",
+          "action": "changed",
+          "attribute": "description",
+          "new_value": "Port range configuration with stricter validation",
+          "old_value": "Port range configuration"
+        }
+      ]
+    },
+    {
+      "level": "1.",
+      "path": "openconfig-extensions",
+      "keyword": "import",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "1.1",
+          "action": "added",
+          "attribute": "name",
+          "value": "openconfig-extensions"
+        },
+        {
+          "level": "1.2",
+          "action": "added",
+          "attribute": "prefix",
+          "value": "oc-ext"
+        }
+      ]
+    },
+    {
+      "level": "1.",
+      "path": "network-config",
+      "keyword": "container",
+      "action": "changed",
+      "attributes": [
+        {
+          "level": "1.1",
+          "action": "changed",
+          "attribute": "description",
+          "new_value": "Network configuration with endpoint extension",
+          "old_value": "Network configuration"
+        },
+        {
+          "level": "1.2",
+          "action": "added",
+          "attribute": "endpoint",
+          "value": "/ip_net_to_media_table2"
+        }
+      ]
+    },
+    {
+      "level": "1.",
+      "path": "mac-address-config",
+      "keyword": "container",
+      "action": "changed",
+      "attributes": [
+        {
+          "level": "1.1",
+          "action": "changed",
+          "attribute": "description",
+          "new_value": "MAC address configuration with extended format support",
+          "old_value": "MAC address configuration"
+        }
+      ]
+    },
+    {
+      "level": "1.",
+      "path": "ietf-privileges",
+      "keyword": "import",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "1.1",
+          "action": "added",
+          "attribute": "name",
+          "value": "ietf-privileges"
+        },
+        {
+          "level": "1.2",
+          "action": "added",
+          "attribute": "prefix",
+          "value": "pr"
+        }
+      ]
+    },
+    {
+      "level": "1.",
+      "path": "ietf-endpoint",
+      "keyword": "import",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "1.1",
+          "action": "added",
+          "attribute": "name",
+          "value": "ietf-endpoint"
+        },
+        {
+          "level": "1.2",
+          "action": "added",
+          "attribute": "prefix",
+          "value": "ep"
+        }
+      ]
+    },
+    {
+      "level": "1.",
+      "path": "",
+      "keyword": "revision",
+      "action": "added",
+      "attributes": [
+        {
+          "level": "1.1",
+          "action": "added",
+          "attribute": "description",
+          "value": "Updated version with new extensions: - Added ep:endpoint extension - Added privileges extension - Added oc-ext:regexp-posix extension - Modified some standard statements"
+        },
+        {
+          "level": "1.2",
+          "action": "added",
+          "attribute": "name",
+          "value": "2024-06-01"
+        }
+      ]
+    }
+  ],
+  "non_compatible": [
+    {
+      "level": "1.",
+      "path": "user",
+      "keyword": "list",
+      "action": "changed",
+      "attributes": [
+        {
+          "level": "1.2",
+          "action": "added",
+          "attribute": "privileges",
+          "value": "create delete"
+        }
+      ]
+    },
+    {
+      "level": "2.",
+      "path": "port-range/end-port",
+      "keyword": "leaf",
+      "action": "changed",
+      "constraints": [
+        {
+          "level": "2.2",
+          "action": "changed",
+          "constraint": "must",
+          "new_value": ". >= ../start-port + 10",
+          "old_value": ". >= ../start-port"
+        }
+      ]
+    },
+    {
+      "level": "2.",
+      "path": "port-range/start-port",
+      "keyword": "leaf",
+      "action": "changed",
+      "constraints": [
+        {
+          "level": "2.1",
+          "action": "added",
+          "constraint": "must",
+          "value": ". > 0"
+        }
+      ]
+    },
+    {
+      "level": "2.",
+      "path": "service-limits/max-connections",
+      "keyword": "leaf",
+      "action": "changed",
+      "constraints": [
+        {
+          "level": "2.2",
+          "action": "changed",
+          "constraint": "range",
+          "new_value": "1..500",
+          "old_value": "1..1000"
+        }
+      ]
+    },
+    {
+      "level": "3.",
+      "path": "mac-address-config/mac-address/string",
+      "keyword": "type",
+      "action": "changed",
+      "constraints": [
+        {
+          "level": "3.2",
+          "action": "added",
+          "constraint": "regexp-posix",
+          "value": "^[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}$|^[0-9A-Fa-f]{4}(\\.[0-9A-Fa-f]{4}){2}$"
+        }
+      ]
+    }
+  ],
+  "llm_verification_summary": {
+    "enabled": false
+  }
+}

@@ -1,0 +1,222 @@
+module example-new {
+  namespace "http://example.com/yang/example";
+  prefix ex;
+
+  // Import for unknown extensions
+  import openconfig-extensions {
+    prefix oc-ext;
+  }
+  
+    import ietf-privileges {
+        prefix pr;
+    }
+
+    import ietf-endpoint {
+        prefix ep;
+    }
+  organization "Example Organization";
+  
+  description
+    "This is the new version of the example module with unknown extensions
+     for testing compatibility checking and interactive keyword selection.";
+
+  revision 2024-06-01 {
+    description 
+      "Updated version with new extensions:
+       - Added ep:endpoint extension
+       - Added privileges extension  
+       - Added oc-ext:regexp-posix extension
+       - Modified some standard statements";
+  }
+
+  revision 2024-01-01 {
+    description "Initial version";
+  }
+
+  // Basic container - modified with endpoint extension
+  container network-config {
+    description "Network configuration with endpoint extension";
+    
+    // UNKNOWN EXTENSION 1: ep:endpoint
+    ep:endpoint "/ip_net_to_media_table2";
+    
+    leaf interface-name {
+      type string;
+      description "Name of the network interface";
+    }
+    
+    leaf ip-address {
+      type string;
+      description "IP address of the interface";
+    }
+    
+    leaf subnet-mask {
+      type string;
+      description "Subnet mask";
+    }
+  }
+
+  // Container with modified constraints
+  container service-limits {
+    description "Service resource limits with tighter constraints";
+    
+    leaf max-connections {
+      type uint32;
+      range "1..500";  // CHANGED: was "1..1000"
+      default 100;
+      description "Maximum number of connections - reduced limit";
+    }
+    
+    leaf timeout {
+      type uint32;
+      units "seconds";
+      default 60;  // CHANGED: was 30
+      description "Connection timeout - increased default";
+    }
+    
+    // NEW LEAF: Added burst limit
+    leaf burst-limit {
+      type uint32;
+      range "10..1000";
+      default 50;
+      description "Maximum burst connections allowed";
+    }
+  }
+
+  // List with privileges extension
+  list user {
+    key username;
+    description "User accounts with access privileges";
+    
+    // UNKNOWN EXTENSION 2: privileges
+    pr:privileges "create delete";
+    
+    leaf username {
+      type string;
+      description "User login name";
+    }
+    
+    leaf email {
+      type string;
+      description "User email address";
+    }
+    
+    leaf role {
+      type enumeration {
+        enum admin;
+        enum user;
+        enum guest;
+        enum readonly;  // ADDED: new role
+      }
+      default "user";
+      description "User role";
+    }
+    
+    // NEW LEAF: Added creation timestamp
+    leaf created-at {
+      type string;
+      description "Account creation timestamp";
+    }
+  }
+
+  // Container with POSIX pattern extension
+  container mac-address-config {
+    description "MAC address configuration with extended format support";
+    
+    leaf mac-address {
+      type string {
+        // UNKNOWN EXTENSION 3: oc-ext:regexp-posix
+        // Allows both standard (XX:XX:XX:XX:XX:XX) and dot notation (XXXX.XXXX.XXXX)
+        oc-ext:regexp-posix '^[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}$|^[0-9A-Fa-f]{4}(\.[0-9A-Fa-f]{4}){2}$';
+      }
+      description "MAC address in standard or dot notation format";
+    }
+    
+    // NEW LEAF: Added vendor OUI
+    leaf vendor-oui {
+      type string {
+        pattern '[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){2}';
+      }
+      description "24-bit Organizationally Unique Identifier";
+    }
+  }
+
+  // Must constraint - changed condition
+  container port-range {
+    description "Port range configuration with stricter validation";
+    
+    leaf start-port {
+      type uint16;
+      must ". > 0" {  // ADDED: must be non-zero
+        error-message "Start port must be greater than 0";
+      }
+      description "Starting port number";
+    }
+    
+    leaf end-port {
+      type uint16;
+      must ". >= ../start-port + 10" {  // CHANGED: was ". >= ../start-port"
+        error-message "End port must be at least 10 greater than start port";
+      }
+      description "Ending port number - minimum range of 10 ports required";
+    }
+  }
+
+  // Path reference - changed path
+  container interface-stats {
+    description "Interface statistics";
+    
+    leaf interface-ref {
+      type leafref {
+        path "/ex:network-config/ex:interface-name";
+      }
+      description "Reference to configured interface";
+    }
+    
+    leaf packets-sent {
+      type uint64;
+      description "Number of packets sent";
+    }
+    
+    leaf packets-received {
+      type uint64;
+      description "Number of packets received";
+    }
+    
+    // NEW LEAF: Added error counter
+    leaf packets-error {
+      type uint64;
+      default 0;
+      description "Number of packets with errors";
+    }
+  }
+
+  // NEW CONTAINER: Additional monitoring
+  container system-monitoring {
+    description "System monitoring and alerts";
+    
+    leaf cpu-threshold {
+      type uint8 {
+        range "0..100";
+      }
+      units "percent";
+      default 80;
+      must ". < 100" {
+        error-message "CPU threshold must be less than 100%";
+      }
+      description "CPU usage threshold for alerts";
+    }
+    
+    leaf memory-threshold {
+      type uint8 {
+        range "0..100";
+      }
+      units "percent";
+      default 90;
+      must ". < 100" {
+        error-message "Memory threshold must be less than 100%";
+      }
+      description "Memory usage threshold for alerts";
+    }
+  }
+}

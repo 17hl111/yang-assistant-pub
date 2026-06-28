@@ -1,0 +1,131 @@
+module example-old {
+  namespace "http://example.com/yang/example";
+  prefix ex;
+
+  organization "Example Organization";
+  
+  description
+    "This is the old version of the example module for testing
+     compatibility checking with unknown extensions.";
+
+  revision 2024-01-01 {
+    description "Initial version";
+  }
+
+  // Basic container
+  container network-config {
+    description "Network configuration";
+    
+    leaf interface-name {
+      type string;
+      description "Name of the network interface";
+    }
+    
+    leaf ip-address {
+      type string;
+      description "IP address of the interface";
+    }
+    
+    leaf subnet-mask {
+      type string;
+      description "Subnet mask";
+    }
+  }
+
+  // Container with standard constraints
+  container service-limits {
+    description "Service resource limits";
+    
+    leaf max-connections {
+      type uint32;
+      range "1..1000";
+      default 100;
+      description "Maximum number of connections";
+    }
+    
+    leaf timeout {
+      type uint32;
+      units "seconds";
+      default 30;
+      description "Connection timeout";
+    }
+  }
+
+  // List with standard key
+  list user {
+    key username;
+    description "User accounts";
+    
+    leaf username {
+      type string;
+      description "User login name";
+    }
+    
+    leaf email {
+      type string;
+      description "User email address";
+    }
+    
+    leaf role {
+      type enumeration {
+        enum admin;
+        enum user;
+        enum guest;
+      }
+      default "user";
+      description "User role";
+    }
+  }
+
+  // Container with pattern constraint
+  container mac-address-config {
+    description "MAC address configuration";
+    
+    leaf mac-address {
+      type string {
+        pattern '[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}';
+      }
+      description "Standard MAC address format (XX:XX:XX:XX:XX:XX)";
+    }
+  }
+
+  // Standard must constraint
+  container port-range {
+    description "Port range configuration";
+    
+    leaf start-port {
+      type uint16;
+      description "Starting port number";
+    }
+    
+    leaf end-port {
+      type uint16;
+      must ". >= ../start-port" {
+        error-message "End port must be greater than or equal to start port";
+      }
+      description "Ending port number";
+    }
+  }
+
+  // Standard path reference
+  container interface-stats {
+    description "Interface statistics";
+    
+    leaf interface-ref {
+      type leafref {
+        path "/ex:network-config/ex:interface-name";
+      }
+      description "Reference to configured interface";
+    }
+    
+    leaf packets-sent {
+      type uint64;
+      description "Number of packets sent";
+    }
+    
+    leaf packets-received {
+      type uint64;
+      description "Number of packets received";
+    }
+  }
+}

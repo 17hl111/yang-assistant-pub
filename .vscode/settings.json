@@ -1,0 +1,46 @@
+// Place your settings in this file to overwrite default and user settings.
+{
+	"files.exclude": {
+		"**/.git": true,
+		"**/.svn": true,
+		"**/.hg": true,
+		"**/.DS_Store": true,
+		"**/Thumbs.db": true,
+		"out": false,
+		"dist": false,
+		".vscode/yang-lint": true,
+		".vscode/yang-lint/**": true,
+		".vscode/helper_function": true,
+		".vscode/helper_function/**": true,
+		"**/.vscode/yang-lint": true,
+		"**/.vscode/yang-lint/**": true,
+		"**/.vscode/helper_function": true,
+		"**/.vscode/helper_function/**": true
+	},
+	"search.exclude": {
+		"out": true, // set this to false to include "out" folder in search results
+		"dist": true // set this to false to include "dist" folder in search results
+	},
+	// Turn off tsc task auto detection since we have the necessary tasks as npm scripts
+	"typescript.tsc.autoDetect": "off",
+	"yangeditor.ruleDir": "",
+	"yangeditor.ruleSet": "create",
+	"yang.models.sources": [
+		{
+			"type": "catalog",
+			"baseUrl": "https://www.yangcatalog.org",
+			"name": "YANG Catalog"
+		},
+		{
+			"type": "local",
+			"path": "/Users/ontarioli/Desktop/master_work_new_2025.10.13/yang-test-for-extension-dev",
+			"name": "yang-test-for-extension-dev"
+		},
+		{
+			"type": "local",
+			"path": "/Users/ontarioli/Desktop/yang-lint-ext-new-AI",
+			"name": "yang-lint-ext-new-AI"
+		}
+	],
+	"yangeditor.customHelpersEnabled": true
+}

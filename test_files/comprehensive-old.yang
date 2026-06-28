@@ -1,0 +1,704 @@
+module comprehensive-old {
+  namespace "http://example.com/comprehensive-old";
+  prefix "comp";
+
+  organization "Example Inc.";
+  contact "support@example.com";
+  
+  description
+    "Comprehensive YANG module demonstrating all constraint types
+     for compatibility testing. This is the OLD version.";
+     
+  revision 2024-01-01 {
+    description "Initial version with various constraints";
+  }
+
+  // ============ PATTERN CONSTRAINTS ============
+  
+  typedef mac-address {
+    type string {
+      // Pattern for MAC address (will be narrowed in new version)
+      pattern '[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}';
+    }
+    description "MAC address in standard format";
+  }
+  
+  typedef ipv4-address {
+    type string {
+      // Simple IPv4 pattern (will be relaxed in new version)
+      pattern '([0-9]{1,3}\.){3}[0-9]{1,3}';
+    }
+    description "IPv4 address";
+  }
+  
+  typedef username-type {
+    type string {
+      // Pattern exists (will be deleted in new version)
+      pattern '[a-zA-Z][a-zA-Z0-9_-]{2,31}';
+      length "3..32";
+    }
+    description "Username with alphanumeric characters";
+  }
+  
+  // New pattern will be added in new version
+  typedef email-type {
+    type string {
+      length "5..254";
+    }
+    description "Email address";
+  }
+
+  // ============ RANGE CONSTRAINTS ============
+  
+  typedef port-number {
+    type uint16 {
+      // Range will be narrowed (1-65535 -> 1024-65535)
+      range "1..65535";
+    }
+    description "TCP/UDP port number";
+  }
+  
+  typedef vlan-id {
+    type uint16 {
+      // Range will be relaxed (1-4000 -> 1-4094)
+      range "1..4000";
+    }
+    description "VLAN identifier";
+  }
+  
+  typedef priority-level {
+    type uint8 {
+      // Range exists (will be deleted in new version)
+      range "0..7";
+    }
+    description "QoS priority level";
+  }
+  
+  // New range will be added in new version
+  typedef mtu-size {
+    type uint16;
+    description "MTU size in bytes";
+  }
+
+  // ============ LENGTH CONSTRAINTS ============
+  
+  typedef description-string {
+    type string {
+      // Length will be relaxed (0-255 -> 0-512)
+      length "0..255";
+    }
+    description "Description text";
+  }
+  
+  typedef interface-name {
+    type string {
+      // Length will be narrowed (1-64 -> 1-32)
+      length "1..64";
+    }
+    description "Interface name";
+  }
+  
+  typedef password-type {
+    type string {
+      // Length exists (will be deleted in new version)
+      length "8..128";
+    }
+    description "Password with minimum length";
+  }
+  
+  // New length will be added in new version
+  typedef hostname-type {
+    type string;
+    description "Hostname";
+  }
+
+  // ============ MUST CONSTRAINTS ============
+  
+  container network-config {
+    description "Network configuration";
+    
+    leaf admin-state {
+      type enumeration {
+        enum "enabled";
+        enum "disabled";
+        enum "testing";
+      }
+      default "disabled";
+      description "Administrative state";
+    }
+    
+    leaf ip-address {
+      type ipv4-address;
+      description "IP address";
+    }
+    
+    leaf subnet-mask {
+      type ipv4-address;
+      // Must constraint exists (will be deleted in new version)
+      must "contains(., '255.')" {
+        error-message "Subnet mask must start with 255";
+      }
+      description "Subnet mask";
+    }
+    
+    leaf gateway {
+      type ipv4-address;
+      // Must constraint will be narrowed (added condition)
+      must "../admin-state = 'enabled'" {
+        error-message "Gateway requires admin-state to be enabled";
+      }
+      description "Default gateway";
+    }
+    
+    // New must constraint will be added in new version
+    leaf dns-server {
+      type ipv4-address;
+      description "DNS server address";
+    }
+    
+    leaf mtu {
+      type mtu-size;
+      // Must constraint will be relaxed (500 -> 256)
+      must ". >= 500" {
+        error-message "MTU must be at least 500";
+      }
+      description "Maximum transmission unit";
+    }
+  }
+
+  // ============ WHEN CONSTRAINTS ============
+  
+  container interface {
+    description "Interface configuration";
+    
+    leaf type {
+      type enumeration {
+        enum "ethernet";
+        enum "loopback";
+        enum "tunnel";
+      }
+      description "Interface type";
+    }
+    
+    leaf speed {
+      // When constraint exists (will be deleted in new version)
+      when "../type = 'ethernet'";
+      type enumeration {
+        enum "10M";
+        enum "100M";
+        enum "1G";
+        enum "10G";
+      }
+      description "Interface speed (only for ethernet)";
+    }
+    
+    leaf tunnel-dest {
+      // When constraint will be narrowed (ethernet -> loopback or ethernet -> tunnel)
+      when "../type = 'ethernet' or ../type = 'loopback'";
+      type ipv4-address;
+      description "Tunnel destination";
+    }
+    
+    leaf duplex {
+      // When constraint will be relaxed (only ethernet -> ethernet or tunnel)
+      when "../type = 'ethernet'";
+      type enumeration {
+        enum "half";
+        enum "full";
+        enum "auto";
+      }
+      description "Duplex mode";
+    }
+    
+    // New when constraint will be added in new version
+    leaf vlan-tagging {
+      type boolean;
+      default false;
+      description "Enable VLAN tagging";
+    }
+  }
+
+  // ============ MANDATORY ATTRIBUTE ============
+  
+  container user-account {
+    description "User account configuration";
+    
+    leaf username {
+      type username-type;
+      // Mandatory will be added in new version
+      description "User login name";
+    }
+    
+    leaf password {
+      type password-type;
+      mandatory true;
+      // Mandatory will be deleted in new version
+      description "User password";
+    }
+    
+    leaf email {
+      type email-type;
+      // Mandatory exists, unchanged
+      mandatory true;
+      description "User email";
+    }
+  }
+
+  // ============ DEFAULT ATTRIBUTE ============
+  
+  container service-config {
+    description "Service configuration";
+    
+    leaf enabled {
+      type boolean;
+      // Default will change (false -> true)
+      default false;
+      description "Service enabled";
+    }
+    
+    leaf timeout {
+      type uint32;
+      // Default will be added in new version
+      description "Timeout in seconds";
+    }
+    
+    leaf retry-count {
+      type uint8;
+      // Default exists (will be deleted in new version)
+      default 3;
+      description "Number of retries";
+    }
+  }
+
+  // ============ MIN/MAX-ELEMENTS CONSTRAINTS ============
+  
+  container server-list {
+    description "List of servers";
+    
+    leaf-list primary-servers {
+      type ipv4-address;
+      // min-elements will be added in new version (0 -> 1)
+      description "Primary server addresses";
+    }
+    
+    leaf-list backup-servers {
+      type ipv4-address;
+      // min-elements will be deleted in new version (2 -> 0)
+      min-elements 2;
+      description "Backup server addresses";
+    }
+    
+    leaf-list allowed-hosts {
+      type ipv4-address;
+      // max-elements will be narrowed (100 -> 50)
+      max-elements 100;
+      description "Allowed host addresses";
+    }
+    
+    leaf-list blocked-hosts {
+      type ipv4-address;
+      // max-elements will be relaxed (10 -> 20)
+      max-elements 10;
+      description "Blocked host addresses";
+    }
+  }
+
+  // ============ UNIQUE CONSTRAINT ============
+  
+  list routing-table {
+    key "destination";
+    description "Routing table entries";
+    
+    leaf destination {
+      type ipv4-address;
+      description "Destination network";
+    }
+    
+    leaf gateway {
+      type ipv4-address;
+      description "Gateway address";
+    }
+    
+    leaf metric {
+      type uint32;
+      description "Route metric";
+    }
+    
+    // Unique constraint will be added in new version
+    leaf interface-name {
+      type interface-name;
+      description "Outgoing interface";
+    }
+  }
+
+  // ============ ORDERED-BY CONSTRAINT ============
+  
+  list acl-rules {
+    key "rule-id";
+    // ordered-by will change (system -> user)
+    ordered-by system;
+    description "Access control list rules";
+    
+    leaf rule-id {
+      type uint16;
+      description "Rule identifier";
+    }
+    
+    leaf action {
+      type enumeration {
+        enum "permit";
+        enum "deny";
+      }
+      description "Rule action";
+    }
+  }
+
+  // ============ CONFIG ATTRIBUTE ============
+  
+  container statistics {
+    description "Statistical counters";
+    
+    leaf packet-count {
+      type uint64;
+      config false;
+      // config will change (false -> true) in new version
+      description "Total packets";
+    }
+    
+    leaf byte-count {
+      type uint64;
+      // config will change (true -> false) in new version
+      description "Total bytes";
+    }
+  }
+
+  // ============ STATUS ATTRIBUTE ============
+  
+  leaf deprecated-feature {
+    type string;
+    status current;
+    // status will change (current -> deprecated)
+    description "This feature will be deprecated";
+  }
+  
+  leaf obsolete-feature {
+    type string;
+    status deprecated;
+    // status will change (deprecated -> obsolete)
+    description "This feature will become obsolete";
+  }
+
+  // ============ COMPLEX COMBINATIONS ============
+  
+  container complex-config {
+    description "Complex configuration with multiple constraints";
+    
+    leaf admin-state {
+      type enumeration {
+        enum "enabled";
+        enum "disabled";
+      }
+      mandatory true;
+      description "Administrative state";
+    }
+    
+    leaf address {
+      when "../admin-state = 'enabled'";
+      type string {
+        pattern '([0-9]{1,3}\.){3}[0-9]{1,3}';
+        length "7..15";
+      }
+      must "not(contains(., '127.0.0'))" {
+        error-message "Loopback addresses not allowed";
+      }
+      description "IP address with multiple constraints";
+    }
+    
+    leaf port {
+      when "../admin-state = 'enabled'";
+      type uint16 {
+        range "1024..65535";
+      }
+      must ". != 8080" {
+        error-message "Port 8080 is reserved";
+      }
+      description "Port number with constraints";
+    }
+  }
+
+  // ==================================================================
+  // COMPLEX SCENARIOS REQUIRING LLM ANALYSIS
+  // ==================================================================
+
+  container bgp-config {
+    description "BGP configuration with complex conditions";
+
+    leaf peer-type {
+      type enumeration {
+        enum internal;
+        enum external;
+        enum confederation;
+      }
+      description "BGP peer type";
+    }
+
+    leaf peer-as {
+      type uint32;
+      description "BGP peer AS number";
+    }
+
+    leaf local-as {
+      type uint32;
+      description "Local AS number";
+    }
+
+    leaf authentication {
+      // Complex OR condition - hard to determine relationship
+      when "../peer-type = 'external' or ../peer-type = 'confederation'";
+      type string;
+      description "Authentication password (required for external/confederation)";
+    }
+
+    leaf route-reflector-client {
+      // Semantically complex condition change candidate
+      when "../peer-type = 'internal'";
+      type boolean;
+      description "Configure as route-reflector client";
+    }
+  }
+
+  container qos-policy {
+    description "QoS policy with complex pattern and must constraints";
+
+    typedef dscp-value {
+      type string {
+        // Complex pattern with multiple alternatives (real Nokia pattern simplified)
+        pattern "(be|ef|af[1-4][1-3]|cs[0-7]|[0-9]|[1-5][0-9]|6[0-3])";
+      }
+      description "DSCP value: name or numeric";
+    }
+
+    leaf priority {
+      type uint8 {
+        range "0..7";
+      }
+      description "Priority level";
+    }
+
+    leaf bandwidth-percent {
+      type uint8 {
+        range "1..100";
+      }
+      description "Bandwidth percentage";
+    }
+
+    leaf dscp-marking {
+      type dscp-value;
+      // Complex condition requiring semantic understanding
+      must "(../priority >= 4 and . != 'be') or ../priority < 4" {
+        error-message "High priority requires non-BE DSCP";
+      }
+      description "DSCP marking value";
+    }
+  }
+
+  container mpls-te {
+    description "MPLS-TE with complex numeric constraint relationships";
+
+    leaf setup-priority {
+      type uint8 {
+        range "0..7";
+      }
+      description "Setup priority (lower is higher priority)";
+    }
+
+    leaf hold-priority {
+      type uint8 {
+        range "0..7";
+      }
+      // Semantic relationship that's hard to analyze
+      must ". >= ../setup-priority" {
+        error-message "Hold priority must be >= setup priority";
+      }
+      description "Hold priority (lower is higher priority)";
+    }
+
+    leaf bandwidth-mbps {
+      type uint32 {
+        range "1..100000";
+      }
+      description "Bandwidth requirement in Mbps";
+    }
+
+    leaf max-bandwidth-mbps {
+      type uint32 {
+        range "1..100000";
+      }
+      must ". >= ../bandwidth-mbps" {
+        error-message "Max bandwidth must be >= required bandwidth";
+      }
+      description "Maximum bandwidth available";
+    }
+  }
+
+  container cpu-protection {
+    description "CPU protection with complex validation";
+
+    leaf policy-id {
+      type uint32 {
+        range "1..255";
+      }
+      description "CPU protection policy ID";
+    }
+
+    leaf rate-limit {
+      type uint32;
+      description "Rate limit in packets per second";
+    }
+
+    leaf burst-size {
+      type uint32;
+      // Complex numeric relationship
+      must ". >= ../rate-limit div 10" {
+        error-message "Burst size should be at least 10% of rate limit";
+      }
+      description "Burst size in packets";
+    }
+
+    leaf flavor {
+      type enumeration {
+        enum standard;
+        enum pdn;
+        enum management;
+      }
+      description "Protection flavor";
+    }
+
+    leaf enable {
+      // Complex negative condition with OR
+      when "not(../../router-name = 'Base' and ../flavor = 'pdn')" {
+        description "Not allowed in router Base with flavor pdn";
+      }
+      type boolean;
+      description "Enable CPU protection";
+    }
+  }
+  
+  // ============ KEY (OLIST) TESTS ============
+  // Keys are ordered lists - order matters
+  
+  list simple-key-list {
+    key "id";
+    description "List with single key";
+    
+    leaf id {
+      type uint32;
+      description "Unique identifier";
+    }
+    
+    leaf data {
+      type string;
+      description "Some data";
+    }
+  }
+  
+  list composite-key-list {
+    key "prefix path-id";
+    description "List with composite key (order matters)";
+    
+    leaf prefix {
+      type string;
+      description "IP prefix";
+    }
+    
+    leaf path-id {
+      type uint32;
+      description "Path identifier";
+    }
+    
+    leaf metric {
+      type uint32;
+      description "Route metric";
+    }
+  }
+  
+  list triple-key-list {
+    key "protocol address-family vrf";
+    description "List with three-element key";
+    
+    leaf protocol {
+      type string;
+      description "Routing protocol";
+    }
+    
+    leaf address-family {
+      type string;
+      description "Address family";
+    }
+    
+    leaf vrf {
+      type string;
+      description "VRF name";
+    }
+    
+    leaf admin-distance {
+      type uint8;
+      description "Administrative distance";
+    }
+  }
+  
+  // ============ UNIQUE (ULIST) TESTS ============
+  // Unique constraints are unordered lists - order doesn't matter
+  
+  list interface-binding {
+    key "binding-id";
+    description "Interface bindings with unique constraint";
+    unique "interface subinterface";
+    
+    leaf binding-id {
+      type uint32;
+      description "Binding identifier";
+    }
+    
+    leaf interface {
+      type string;
+      description "Interface name";
+    }
+    
+    leaf subinterface {
+      type uint32;
+      description "Subinterface index";
+    }
+    
+    leaf vlan {
+      type uint16;
+      description "VLAN ID";
+    }
+  }
+  
+  list vpn-attachment {
+    key "attachment-id";
+    description "VPN attachments with multiple unique fields";
+    unique "vpn-id site-id";
+    
+    leaf attachment-id {
+      type uint32;
+      description "Attachment identifier";
+    }
+    
+    leaf vpn-id {
+      type string;
+      description "VPN identifier";
+    }
+    
+    leaf site-id {
+      type string;
+      description "Site identifier";
+    }
+    
+    leaf customer {
+      type string;
+      description "Customer name";
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "ietf-yang-library:modules-state": {
+    "module-set-id": "db63c52c6639c5596356bacee142380928ca3ac1",
+    "module": [
+      {
+        "name": "ietf-yang-smiv2",
+        "revision": "",
+        "namespace": "",
+        "conformance-type": "implement"
+      },
+      {
+        "name": "ipNetToMediaTable",
+        "revision": "",
+        "namespace": "",
+        "conformance-type": "implement"
+      },
+      {
+        "name": "ietf-yang-types",
+        "revision": "",
+        "namespace": "",
+        "conformance-type": "implement"
+      },
+      {
+        "name": "ietf-privileges",
+        "revision": "",
+        "namespace": "",
+        "conformance-type": "implement"
+      },
+      {
+        "name": "ietf-inet-types",
+        "revision": "",
+        "namespace": "",
+        "conformance-type": "implement"
+      },
+      {
+        "name": "ietf-endpoint",
+        "revision": "",
+        "namespace": "",
+        "conformance-type": "implement"
+      }
+    ]
+  }
+}

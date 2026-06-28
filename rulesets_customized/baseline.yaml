@@ -1,0 +1,70 @@
+rules:
+  # 1. 
+  - id: "header-fields-required"
+    severity: "error"
+    scope: "module-header"
+    description: "Provide key header fields (prefix, organization, contact, revision). Include a concise change summary per revision."
+    message: "Module header must include prefix, organization, contact, and at least one revision; each revision must include a concise change summary."
+    when: "!moduleHeaderFieldsOkNode(node, file)"
+
+  # 2. 
+  - id: "module-header-naming-convention"
+    severity: "error"
+    scope: "module-header"
+    description: "Module name should follow ABC naming convention and start with 'ABC-'. update version test. yang-lint-met"
+    message: "Module name must start with 'ABC-'. This is for user customized rulesets."
+    when: "!moduleNameHasABCPrefixNode(node)"
+
+  # 3. 
+  - id: "namespace-nameing-convention"
+    severity: "error"
+    scope: "namespace"
+    description: "Namespace should follow ABC naming convention and start with 'https://example.com/yang'."
+    message: "Namespace must start with 'https://example.com/yang'."
+    when: "!namespaceStartsWithExpectedNode(node)"
+
+  # 4. 
+  - id: "prefix-naming-convention"
+    severity: "error"
+    scope: "prefix"
+    description: "Module prefix should follow ABC naming convention and start with 'ABC-'."
+    message: "Module prefix must start with 'ABC-'. This is for user customized rulesets." 
+    when: "!modulePrefixHasABCPrefixNode(node, file)"
+
+  # 5. 
+  - id: "module-header-augdev-naming-convention"
+    severity: "error"
+    scope: "module-header"
+    description: "For ABC-aug*/ABC-dev* modules, module name must follow stricter ABC naming conventions."
+    message: "For augmentation/deviation modules, module name must start with 'ABC-aug' or 'ABC-dev' respectively."
+    when: "strictAugDevModuleNameBadNode(node, file)"
+
+  # 6. 更严格（仅针对文件名 ABC-aug*/ABC-dev*）：namespace 必须以 aug/dev 专用前缀开头
+  - id: "namespace-augdev-naming-convention"
+    severity: "error"
+    scope: "namespace"
+    description: "For ABC-aug*/ABC-dev* modules, namespace must follow stricter ABC naming conventions."
+    message: "For augmentation/deviation modules, namespace must start with 'https://example.com/yang/aug' or 'https://example.com/yang/dev'."
+    when: "strictAugDevNamespaceBadNode(node, file)"
+
+  # 7. 更严格（仅针对文件名 ABC-aug*/ABC-dev*）：模块 prefix 以 ABC-aug / ABC-dev 开头（错误挂在 prefix 行）
+  - id: "prefix-augdev-naming-convention"
+    severity: "error"
+    scope: "prefix"
+    description: "For ABC-aug*/ABC-dev* modules, the module prefix must start with 'ABC-aug' or 'ABC-dev' respectively."
+    message: "Module prefix for augmentation/deviation modules must start with the expected 'ABC-aug' or 'ABC-dev' prefix."
+    when: "augDevPrefixNamingBad(node, file)"
+
+  - id: baseline-deprecated-node-migration-guidance
+    severity: info
+    scope: status
+    description: >
+      When a node is marked deprecated or obsolete, authors should provide
+      clear migration guidance: the replacement node/path, equivalent
+      configuration, or decommission / removal steps.
+    message: >
+      [INFO·baseline] When a node is marked deprecated or obsolete, include
+      migration guidance: replacement node/path, equivalent configuration,
+      or decommission steps.
+    # Engine does not evaluate `when` for info rules, but schema requires it
+    when: "true"

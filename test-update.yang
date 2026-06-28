@@ -1,0 +1,40 @@
+module test-update {
+  namespace "urn:test:update";
+  prefix tu;
+
+  organization "Example Org";
+  contact "test@example.com";
+  description
+    "Baseline version of the YANG module used to test update rules.";
+
+  revision 2025-11-12 {
+    description "Initial baseline version.";
+  }
+
+  typedef speed-type {
+    type uint32 {
+      range "1..49";
+    }
+    description "Allowed speed range from 1 to 1000 Mbps.";
+  }
+
+  container interface {
+    description "Network interface configuration.";
+
+    leaf speed {
+      type uint32 {
+        range "1..8";
+      }
+      description "Speed of the interface (in Mbps).";
+    }
+
+    leaf name {
+
+      reference "RFC 8343";
+      type string {
+        length "1..21";
+      }
+      description "Iterface name.";
+    }
+  }
+}

@@ -1,0 +1,2180 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "ipNetToMediaTable",
+        "description": "",
+        "version": "2026-01-13"
+    },
+    "tags": [
+        {
+            "name": "data",
+            "description": "data resources"
+        }
+    ],
+    "paths": {
+        "/data": {
+            "get": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "",
+                "description": "",
+                "operationId": "data_get",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/yang-data+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/data"
+                                }
+                            }
+                        }
+                    },
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "",
+                "description": "",
+                "operationId": "data_post",
+                "requestBody": {
+                    "content": {
+                        "application/yang-data+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/data-post"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "",
+                "description": "",
+                "operationId": "data_put",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/data-put-patch"
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "",
+                "description": "",
+                "operationId": "data_patch",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/data-put-patch"
+                },
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            }
+        },
+        "/data/ipNetToMediaTable:ipNetToMediaTable": {
+            "get": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The IPv4 Address Translation table used for mapping from\nIPv4 addresses to physical addresses.\nThis table has been deprecated, as a new IP version-neutral\ntable has been added.  It is loosely replaced by the\nipNetToPhysicalTable.",
+                "description": "The IPv4 Address Translation table used for mapping from\nIPv4 addresses to physical addresses.\nThis table has been deprecated, as a new IP version-neutral\ntable has been added.  It is loosely replaced by the\nipNetToPhysicalTable.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_get",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/content"
+                    },
+                    {
+                        "$ref": "#/components/parameters/depth"
+                    },
+                    {
+                        "$ref": "#/components/parameters/fields"
+                    },
+                    {
+                        "$ref": "#/components/parameters/filter"
+                    },
+                    {
+                        "$ref": "#/components/parameters/with-defaults"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The IPv4 Address Translation table used for mapping from\nIPv4 addresses to physical addresses.\nThis table has been deprecated, as a new IP version-neutral\ntable has been added.  It is loosely replaced by the\nipNetToPhysicalTable.",
+                        "content": {
+                            "application/yang-data+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/data_ipNetToMediaTable_ipNetToMediaTable"
+                                }
+                            }
+                        }
+                    },
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The IPv4 Address Translation table used for mapping from\nIPv4 addresses to physical addresses.\nThis table has been deprecated, as a new IP version-neutral\ntable has been added.  It is loosely replaced by the\nipNetToPhysicalTable.",
+                "description": "The IPv4 Address Translation table used for mapping from\nIPv4 addresses to physical addresses.\nThis table has been deprecated, as a new IP version-neutral\ntable has been added.  It is loosely replaced by the\nipNetToPhysicalTable.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_post",
+                "requestBody": {
+                    "content": {
+                        "application/yang-data+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/data_ipNetToMediaTable_ipNetToMediaTable-post"
+                            }
+                        }
+                    },
+                    "description": "The IPv4 Address Translation table used for mapping from\nIPv4 addresses to physical addresses.\nThis table has been deprecated, as a new IP version-neutral\ntable has been added.  It is loosely replaced by the\nipNetToPhysicalTable.",
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "container ipNetToMediaTable created"
+                    },
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The IPv4 Address Translation table used for mapping from\nIPv4 addresses to physical addresses.\nThis table has been deprecated, as a new IP version-neutral\ntable has been added.  It is loosely replaced by the\nipNetToPhysicalTable.",
+                "description": "The IPv4 Address Translation table used for mapping from\nIPv4 addresses to physical addresses.\nThis table has been deprecated, as a new IP version-neutral\ntable has been added.  It is loosely replaced by the\nipNetToPhysicalTable.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_put",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/data_ipNetToMediaTable_ipNetToMediaTable"
+                },
+                "responses": {
+                    "201": {
+                        "description": "container ipNetToMediaTable created or replaced"
+                    },
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The IPv4 Address Translation table used for mapping from\nIPv4 addresses to physical addresses.\nThis table has been deprecated, as a new IP version-neutral\ntable has been added.  It is loosely replaced by the\nipNetToPhysicalTable.",
+                "description": "The IPv4 Address Translation table used for mapping from\nIPv4 addresses to physical addresses.\nThis table has been deprecated, as a new IP version-neutral\ntable has been added.  It is loosely replaced by the\nipNetToPhysicalTable.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_patch",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/data_ipNetToMediaTable_ipNetToMediaTable"
+                },
+                "responses": {
+                    "204": {
+                        "description": "container ipNetToMediaTable updated"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The IPv4 Address Translation table used for mapping from\nIPv4 addresses to physical addresses.\nThis table has been deprecated, as a new IP version-neutral\ntable has been added.  It is loosely replaced by the\nipNetToPhysicalTable.",
+                "description": "The IPv4 Address Translation table used for mapping from\nIPv4 addresses to physical addresses.\nThis table has been deprecated, as a new IP version-neutral\ntable has been added.  It is loosely replaced by the\nipNetToPhysicalTable.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_delete",
+                "responses": {
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            }
+        },
+        "/data/ipNetToMediaTable:ipNetToMediaTable/ipNetToMediaEntry": {},
+        "/data/ipNetToMediaTable:ipNetToMediaTable/ipNetToMediaEntry={ipNetToMediaEntry-ipNetToMediaIfIndex},{ipNetToMediaEntry-ipNetToMediaNetAddress}": {
+            "get": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "Each entry contains one IpAddress to `physical' address\nequivalence.",
+                "description": "Each entry contains one IpAddress to `physical' address\nequivalence.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_get",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    },
+                    {
+                        "$ref": "#/components/parameters/content"
+                    },
+                    {
+                        "$ref": "#/components/parameters/depth"
+                    },
+                    {
+                        "$ref": "#/components/parameters/fields"
+                    },
+                    {
+                        "$ref": "#/components/parameters/filter"
+                    },
+                    {
+                        "$ref": "#/components/parameters/with-defaults"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Each entry contains one IpAddress to `physical' address\nequivalence.",
+                        "content": {
+                            "application/yang-data+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress"
+                                }
+                            }
+                        }
+                    },
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "Each entry contains one IpAddress to `physical' address\nequivalence.",
+                "description": "Each entry contains one IpAddress to `physical' address\nequivalence.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_put",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    },
+                    {
+                        "$ref": "#/components/parameters/insert"
+                    },
+                    {
+                        "$ref": "#/components/parameters/point"
+                    }
+                ],
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress"
+                },
+                "responses": {
+                    "201": {
+                        "description": "list ipNetToMediaEntry created or replaced"
+                    },
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "Each entry contains one IpAddress to `physical' address\nequivalence.",
+                "description": "Each entry contains one IpAddress to `physical' address\nequivalence.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_patch",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    }
+                ],
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress"
+                },
+                "responses": {
+                    "204": {
+                        "description": "list ipNetToMediaEntry updated"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "Each entry contains one IpAddress to `physical' address\nequivalence.",
+                "description": "Each entry contains one IpAddress to `physical' address\nequivalence.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_delete",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            }
+        },
+        "/data/ipNetToMediaTable:ipNetToMediaTable/ipNetToMediaEntry={ipNetToMediaEntry-ipNetToMediaIfIndex},{ipNetToMediaEntry-ipNetToMediaNetAddress}/ipNetToMediaIfIndex": {
+            "get": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The interface on which this entry's equivalence is\neffective. The interface identified by a particular value\nof this index is the same interface as identified by the\nsame value of the IF-MIB's ifIndex.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "description": "The interface on which this entry's equivalence is\neffective. The interface identified by a particular value\nof this index is the same interface as identified by the\nsame value of the IF-MIB's ifIndex.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaIfIndex_get",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    },
+                    {
+                        "$ref": "#/components/parameters/content"
+                    },
+                    {
+                        "$ref": "#/components/parameters/depth"
+                    },
+                    {
+                        "$ref": "#/components/parameters/fields"
+                    },
+                    {
+                        "$ref": "#/components/parameters/filter"
+                    },
+                    {
+                        "$ref": "#/components/parameters/with-defaults"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The interface on which this entry's equivalence is\neffective. The interface identified by a particular value\nof this index is the same interface as identified by the\nsame value of the IF-MIB's ifIndex.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                        "content": {
+                            "application/yang-data+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaIfIndex"
+                                }
+                            }
+                        }
+                    },
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The interface on which this entry's equivalence is\neffective. The interface identified by a particular value\nof this index is the same interface as identified by the\nsame value of the IF-MIB's ifIndex.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "description": "The interface on which this entry's equivalence is\neffective. The interface identified by a particular value\nof this index is the same interface as identified by the\nsame value of the IF-MIB's ifIndex.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaIfIndex_put",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    }
+                ],
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaIfIndex"
+                },
+                "responses": {
+                    "201": {
+                        "description": "leaf ipNetToMediaIfIndex created or replaced"
+                    },
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The interface on which this entry's equivalence is\neffective. The interface identified by a particular value\nof this index is the same interface as identified by the\nsame value of the IF-MIB's ifIndex.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "description": "The interface on which this entry's equivalence is\neffective. The interface identified by a particular value\nof this index is the same interface as identified by the\nsame value of the IF-MIB's ifIndex.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaIfIndex_patch",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    }
+                ],
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaIfIndex"
+                },
+                "responses": {
+                    "204": {
+                        "description": "leaf ipNetToMediaIfIndex updated"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The interface on which this entry's equivalence is\neffective. The interface identified by a particular value\nof this index is the same interface as identified by the\nsame value of the IF-MIB's ifIndex.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "description": "The interface on which this entry's equivalence is\neffective. The interface identified by a particular value\nof this index is the same interface as identified by the\nsame value of the IF-MIB's ifIndex.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaIfIndex_delete",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            }
+        },
+        "/data/ipNetToMediaTable:ipNetToMediaTable/ipNetToMediaEntry={ipNetToMediaEntry-ipNetToMediaIfIndex},{ipNetToMediaEntry-ipNetToMediaNetAddress}/ipNetToMediaPhysAddress": {
+            "get": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The media-dependent `physical' address. This object should\nreturn 0 when this entry is in the 'incomplete' state.\nAs the entries in this table are typically not persistent\nwhen this object is written, the entity should not save the\nchange to non-volatile storage. Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "description": "The media-dependent `physical' address. This object should\nreturn 0 when this entry is in the 'incomplete' state.\nAs the entries in this table are typically not persistent\nwhen this object is written, the entity should not save the\nchange to non-volatile storage. Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaPhysAddress_get",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    },
+                    {
+                        "$ref": "#/components/parameters/content"
+                    },
+                    {
+                        "$ref": "#/components/parameters/depth"
+                    },
+                    {
+                        "$ref": "#/components/parameters/fields"
+                    },
+                    {
+                        "$ref": "#/components/parameters/filter"
+                    },
+                    {
+                        "$ref": "#/components/parameters/with-defaults"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The media-dependent `physical' address. This object should\nreturn 0 when this entry is in the 'incomplete' state.\nAs the entries in this table are typically not persistent\nwhen this object is written, the entity should not save the\nchange to non-volatile storage. Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                        "content": {
+                            "application/yang-data+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaPhysAddress"
+                                }
+                            }
+                        }
+                    },
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The media-dependent `physical' address. This object should\nreturn 0 when this entry is in the 'incomplete' state.\nAs the entries in this table are typically not persistent\nwhen this object is written, the entity should not save the\nchange to non-volatile storage. Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "description": "The media-dependent `physical' address. This object should\nreturn 0 when this entry is in the 'incomplete' state.\nAs the entries in this table are typically not persistent\nwhen this object is written, the entity should not save the\nchange to non-volatile storage. Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaPhysAddress_put",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    }
+                ],
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaPhysAddress"
+                },
+                "responses": {
+                    "201": {
+                        "description": "leaf ipNetToMediaPhysAddress created or replaced"
+                    },
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The media-dependent `physical' address. This object should\nreturn 0 when this entry is in the 'incomplete' state.\nAs the entries in this table are typically not persistent\nwhen this object is written, the entity should not save the\nchange to non-volatile storage. Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "description": "The media-dependent `physical' address. This object should\nreturn 0 when this entry is in the 'incomplete' state.\nAs the entries in this table are typically not persistent\nwhen this object is written, the entity should not save the\nchange to non-volatile storage. Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaPhysAddress_patch",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    }
+                ],
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaPhysAddress"
+                },
+                "responses": {
+                    "204": {
+                        "description": "leaf ipNetToMediaPhysAddress updated"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The media-dependent `physical' address. This object should\nreturn 0 when this entry is in the 'incomplete' state.\nAs the entries in this table are typically not persistent\nwhen this object is written, the entity should not save the\nchange to non-volatile storage. Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "description": "The media-dependent `physical' address. This object should\nreturn 0 when this entry is in the 'incomplete' state.\nAs the entries in this table are typically not persistent\nwhen this object is written, the entity should not save the\nchange to non-volatile storage. Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaPhysAddress_delete",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            }
+        },
+        "/data/ipNetToMediaTable:ipNetToMediaTable/ipNetToMediaEntry={ipNetToMediaEntry-ipNetToMediaIfIndex},{ipNetToMediaEntry-ipNetToMediaNetAddress}/ipNetToMediaActualAddress": {
+            "get": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "",
+                "description": "",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaActualAddress_get",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    },
+                    {
+                        "$ref": "#/components/parameters/content"
+                    },
+                    {
+                        "$ref": "#/components/parameters/depth"
+                    },
+                    {
+                        "$ref": "#/components/parameters/fields"
+                    },
+                    {
+                        "$ref": "#/components/parameters/filter"
+                    },
+                    {
+                        "$ref": "#/components/parameters/with-defaults"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/yang-data+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaActualAddress"
+                                }
+                            }
+                        }
+                    },
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "",
+                "description": "",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaActualAddress_put",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    }
+                ],
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaActualAddress"
+                },
+                "responses": {
+                    "201": {
+                        "description": "leaf ipNetToMediaActualAddress created or replaced"
+                    },
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "",
+                "description": "",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaActualAddress_patch",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    }
+                ],
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaActualAddress"
+                },
+                "responses": {
+                    "204": {
+                        "description": "leaf ipNetToMediaActualAddress updated"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "",
+                "description": "",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaActualAddress_delete",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            }
+        },
+        "/data/ipNetToMediaTable:ipNetToMediaTable/ipNetToMediaEntry={ipNetToMediaEntry-ipNetToMediaIfIndex},{ipNetToMediaEntry-ipNetToMediaNetAddress}/ipNetToMediaNetAddress": {
+            "get": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The IpAddress corresponding to the media-dependent\n`physical' address.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "description": "The IpAddress corresponding to the media-dependent\n`physical' address.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaNetAddress_get",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    },
+                    {
+                        "$ref": "#/components/parameters/content"
+                    },
+                    {
+                        "$ref": "#/components/parameters/depth"
+                    },
+                    {
+                        "$ref": "#/components/parameters/fields"
+                    },
+                    {
+                        "$ref": "#/components/parameters/filter"
+                    },
+                    {
+                        "$ref": "#/components/parameters/with-defaults"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The IpAddress corresponding to the media-dependent\n`physical' address.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                        "content": {
+                            "application/yang-data+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaNetAddress"
+                                }
+                            }
+                        }
+                    },
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The IpAddress corresponding to the media-dependent\n`physical' address.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "description": "The IpAddress corresponding to the media-dependent\n`physical' address.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaNetAddress_put",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    }
+                ],
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaNetAddress"
+                },
+                "responses": {
+                    "201": {
+                        "description": "leaf ipNetToMediaNetAddress created or replaced"
+                    },
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The IpAddress corresponding to the media-dependent\n`physical' address.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "description": "The IpAddress corresponding to the media-dependent\n`physical' address.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaNetAddress_patch",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    }
+                ],
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaNetAddress"
+                },
+                "responses": {
+                    "204": {
+                        "description": "leaf ipNetToMediaNetAddress updated"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The IpAddress corresponding to the media-dependent\n`physical' address.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "description": "The IpAddress corresponding to the media-dependent\n`physical' address.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaNetAddress_delete",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            }
+        },
+        "/data/ipNetToMediaTable:ipNetToMediaTable/ipNetToMediaEntry={ipNetToMediaEntry-ipNetToMediaIfIndex},{ipNetToMediaEntry-ipNetToMediaNetAddress}/ipNetToMediaType": {
+            "get": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The type of mapping.\nSetting this object to the value invalid(2) has the effect\nof invalidating the corresponding entry in the\nipNetToMediaTable.  That is, it effectively dis-associates\nthe interface identified with said entry from the mapping\nidentified with said entry.  It is an implementation-\nspecific matter as to whether the agent removes an\ninvalidated entry from the table.  Accordingly, management\nstations must be prepared to receive tabular information\nfrom agents that corresponds to entries not currently in\nuse.  Proper interpretation of such entries requires\nexamination of the relevant ipNetToMediaType object.\nAs the entries in this table are typically not persistent\nwhen this object is written the entity should not save the\nchange to non-volatile storage.  Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "description": "The type of mapping.\nSetting this object to the value invalid(2) has the effect\nof invalidating the corresponding entry in the\nipNetToMediaTable.  That is, it effectively dis-associates\nthe interface identified with said entry from the mapping\nidentified with said entry.  It is an implementation-\nspecific matter as to whether the agent removes an\ninvalidated entry from the table.  Accordingly, management\nstations must be prepared to receive tabular information\nfrom agents that corresponds to entries not currently in\nuse.  Proper interpretation of such entries requires\nexamination of the relevant ipNetToMediaType object.\nAs the entries in this table are typically not persistent\nwhen this object is written the entity should not save the\nchange to non-volatile storage.  Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaType_get",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    },
+                    {
+                        "$ref": "#/components/parameters/content"
+                    },
+                    {
+                        "$ref": "#/components/parameters/depth"
+                    },
+                    {
+                        "$ref": "#/components/parameters/fields"
+                    },
+                    {
+                        "$ref": "#/components/parameters/filter"
+                    },
+                    {
+                        "$ref": "#/components/parameters/with-defaults"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The type of mapping.\nSetting this object to the value invalid(2) has the effect\nof invalidating the corresponding entry in the\nipNetToMediaTable.  That is, it effectively dis-associates\nthe interface identified with said entry from the mapping\nidentified with said entry.  It is an implementation-\nspecific matter as to whether the agent removes an\ninvalidated entry from the table.  Accordingly, management\nstations must be prepared to receive tabular information\nfrom agents that corresponds to entries not currently in\nuse.  Proper interpretation of such entries requires\nexamination of the relevant ipNetToMediaType object.\nAs the entries in this table are typically not persistent\nwhen this object is written the entity should not save the\nchange to non-volatile storage.  Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                        "content": {
+                            "application/yang-data+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaType"
+                                }
+                            }
+                        }
+                    },
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The type of mapping.\nSetting this object to the value invalid(2) has the effect\nof invalidating the corresponding entry in the\nipNetToMediaTable.  That is, it effectively dis-associates\nthe interface identified with said entry from the mapping\nidentified with said entry.  It is an implementation-\nspecific matter as to whether the agent removes an\ninvalidated entry from the table.  Accordingly, management\nstations must be prepared to receive tabular information\nfrom agents that corresponds to entries not currently in\nuse.  Proper interpretation of such entries requires\nexamination of the relevant ipNetToMediaType object.\nAs the entries in this table are typically not persistent\nwhen this object is written the entity should not save the\nchange to non-volatile storage.  Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "description": "The type of mapping.\nSetting this object to the value invalid(2) has the effect\nof invalidating the corresponding entry in the\nipNetToMediaTable.  That is, it effectively dis-associates\nthe interface identified with said entry from the mapping\nidentified with said entry.  It is an implementation-\nspecific matter as to whether the agent removes an\ninvalidated entry from the table.  Accordingly, management\nstations must be prepared to receive tabular information\nfrom agents that corresponds to entries not currently in\nuse.  Proper interpretation of such entries requires\nexamination of the relevant ipNetToMediaType object.\nAs the entries in this table are typically not persistent\nwhen this object is written the entity should not save the\nchange to non-volatile storage.  Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaType_put",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    }
+                ],
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaType"
+                },
+                "responses": {
+                    "201": {
+                        "description": "leaf ipNetToMediaType created or replaced"
+                    },
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The type of mapping.\nSetting this object to the value invalid(2) has the effect\nof invalidating the corresponding entry in the\nipNetToMediaTable.  That is, it effectively dis-associates\nthe interface identified with said entry from the mapping\nidentified with said entry.  It is an implementation-\nspecific matter as to whether the agent removes an\ninvalidated entry from the table.  Accordingly, management\nstations must be prepared to receive tabular information\nfrom agents that corresponds to entries not currently in\nuse.  Proper interpretation of such entries requires\nexamination of the relevant ipNetToMediaType object.\nAs the entries in this table are typically not persistent\nwhen this object is written the entity should not save the\nchange to non-volatile storage.  Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "description": "The type of mapping.\nSetting this object to the value invalid(2) has the effect\nof invalidating the corresponding entry in the\nipNetToMediaTable.  That is, it effectively dis-associates\nthe interface identified with said entry from the mapping\nidentified with said entry.  It is an implementation-\nspecific matter as to whether the agent removes an\ninvalidated entry from the table.  Accordingly, management\nstations must be prepared to receive tabular information\nfrom agents that corresponds to entries not currently in\nuse.  Proper interpretation of such entries requires\nexamination of the relevant ipNetToMediaType object.\nAs the entries in this table are typically not persistent\nwhen this object is written the entity should not save the\nchange to non-volatile storage.  Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaType_patch",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    }
+                ],
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaType"
+                },
+                "responses": {
+                    "204": {
+                        "description": "leaf ipNetToMediaType updated"
+                    },
+                    "400": {
+                        "$ref": "#/components/responses/400"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/401"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/404"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/405"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/409"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "data"
+                ],
+                "summary": "The type of mapping.\nSetting this object to the value invalid(2) has the effect\nof invalidating the corresponding entry in the\nipNetToMediaTable.  That is, it effectively dis-associates\nthe interface identified with said entry from the mapping\nidentified with said entry.  It is an implementation-\nspecific matter as to whether the agent removes an\ninvalidated entry from the table.  Accordingly, management\nstations must be prepared to receive tabular information\nfrom agents that corresponds to entries not currently in\nuse.  Proper interpretation of such entries requires\nexamination of the relevant ipNetToMediaType object.\nAs the entries in this table are typically not persistent\nwhen this object is written the entity should not save the\nchange to non-volatile storage.  Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "description": "The type of mapping.\nSetting this object to the value invalid(2) has the effect\nof invalidating the corresponding entry in the\nipNetToMediaTable.  That is, it effectively dis-associates\nthe interface identified with said entry from the mapping\nidentified with said entry.  It is an implementation-\nspecific matter as to whether the agent removes an\ninvalidated entry from the table.  Accordingly, management\nstations must be prepared to receive tabular information\nfrom agents that corresponds to entries not currently in\nuse.  Proper interpretation of such entries requires\nexamination of the relevant ipNetToMediaType object.\nAs the entries in this table are typically not persistent\nwhen this object is written the entity should not save the\nchange to non-volatile storage.  Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "operationId": "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry_ipNetToMediaIfIndex_ipNetToMediaEntry_ipNetToMediaNetAddress_ipNetToMediaType_delete",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaIfIndex"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ipNetToMediaEntry-ipNetToMediaNetAddress"
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "$ref": "#/components/responses/204"
+                    }
+                },
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            }
+        }
+    },
+    "servers": [
+        {
+            "url": "/restconf"
+        }
+    ],
+    "components": {
+        "parameters": {
+            "content": {
+                "name": "content",
+                "in": "query",
+                "description": "controlling descendant nodes in response",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "format": "enumeration",
+                    "enum": [
+                        "config",
+                        "nonconfig",
+                        "all"
+                    ],
+                    "default": "config"
+                }
+            },
+            "depth": {
+                "name": "depth",
+                "in": "query",
+                "description": "limit the depth of nodes in response",
+                "required": false,
+                "schema": {
+                    "type": "integer",
+                    "format": "uint16"
+                }
+            },
+            "fields": {
+                "name": "fields",
+                "in": "query",
+                "description": "optionally identify specific data nodes in response",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "format": "string"
+                }
+            },
+            "filter": {
+                "name": "filter",
+                "in": "query",
+                "description": "xpath expression to filter data nodes in response",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "format": "string"
+                }
+            },
+            "with-defaults": {
+                "name": "with-defaults",
+                "in": "query",
+                "description": "controlling default values in response",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "format": "enumeration",
+                    "enum": [
+                        "report-all",
+                        "trim",
+                        "explicit",
+                        "report-all-tagged"
+                    ],
+                    "default": "report-all"
+                }
+            },
+            "insert": {
+                "name": "insert",
+                "in": "query",
+                "description": "controlling the order when adding new list elements",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "format": "enumeration",
+                    "enum": [
+                        "first",
+                        "last",
+                        "before",
+                        "after"
+                    ],
+                    "default": "first"
+                }
+            },
+            "point": {
+                "name": "point",
+                "in": "query",
+                "description": "used to specify the insertion point",
+                "required": false,
+                "schema": {
+                    "type": "string",
+                    "format": "string"
+                }
+            },
+            "ipNetToMediaEntry-ipNetToMediaIfIndex": {
+                "name": "ipNetToMediaEntry-ipNetToMediaIfIndex",
+                "in": "path",
+                "description": "The interface on which this entry's equivalence is\neffective. The interface identified by a particular value\nof this index is the same interface as identified by the\nsame value of the IF-MIB's ifIndex.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "required": true,
+                "schema": {
+                    "type": "integer",
+                    "format": "int32"
+                }
+            },
+            "ipNetToMediaEntry-ipNetToMediaNetAddress": {
+                "name": "ipNetToMediaEntry-ipNetToMediaNetAddress",
+                "in": "path",
+                "description": "The IpAddress corresponding to the media-dependent\n`physical' address.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "required": true,
+                "schema": {
+                    "type": "string",
+                    "format": "string"
+                }
+            }
+        },
+        "responses": {
+            "200": {
+                "description": "OK"
+            },
+            "201": {
+                "description": "Created"
+            },
+            "204": {
+                "description": "No Content"
+            },
+            "400": {
+                "description": "Bad Request"
+            },
+            "401": {
+                "description": "Unauthorized"
+            },
+            "404": {
+                "description": "Not Found"
+            },
+            "405": {
+                "description": "Method Not Allowed"
+            },
+            "409": {
+                "description": "Conflict"
+            }
+        },
+        "requestBodies": {
+            "data_ipNetToMediaTable_ipNetToMediaTable": {
+                "content": {
+                    "application/yang-data+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/data_ipNetToMediaTable_ipNetToMediaTable"
+                        }
+                    }
+                },
+                "description": "The IPv4 Address Translation table used for mapping from\nIPv4 addresses to physical addresses.\nThis table has been deprecated, as a new IP version-neutral\ntable has been added.  It is loosely replaced by the\nipNetToPhysicalTable.",
+                "required": true
+            },
+            "data-put-patch": {
+                "content": {
+                    "application/yang-data+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/data-put-patch"
+                        }
+                    }
+                },
+                "required": true
+            },
+            "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress": {
+                "content": {
+                    "application/yang-data+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress"
+                        }
+                    }
+                },
+                "description": "Each entry contains one IpAddress to `physical' address\nequivalence.",
+                "required": true
+            },
+            "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaIfIndex": {
+                "content": {
+                    "application/yang-data+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaIfIndex"
+                        }
+                    }
+                },
+                "description": "The interface on which this entry's equivalence is\neffective. The interface identified by a particular value\nof this index is the same interface as identified by the\nsame value of the IF-MIB's ifIndex.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "required": true
+            },
+            "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaPhysAddress": {
+                "content": {
+                    "application/yang-data+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaPhysAddress"
+                        }
+                    }
+                },
+                "description": "The media-dependent `physical' address. This object should\nreturn 0 when this entry is in the 'incomplete' state.\nAs the entries in this table are typically not persistent\nwhen this object is written, the entity should not save the\nchange to non-volatile storage. Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "required": true
+            },
+            "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaActualAddress": {
+                "content": {
+                    "application/yang-data+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaActualAddress"
+                        }
+                    }
+                },
+                "required": true
+            },
+            "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaNetAddress": {
+                "content": {
+                    "application/yang-data+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaNetAddress"
+                        }
+                    }
+                },
+                "description": "The IpAddress corresponding to the media-dependent\n`physical' address.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'.",
+                "required": true
+            },
+            "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaType": {
+                "content": {
+                    "application/yang-data+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaType"
+                        }
+                    }
+                },
+                "description": "The type of mapping.\nSetting this object to the value invalid(2) has the effect\nof invalidating the corresponding entry in the\nipNetToMediaTable.  That is, it effectively dis-associates\nthe interface identified with said entry from the mapping\nidentified with said entry.  It is an implementation-\nspecific matter as to whether the agent removes an\ninvalidated entry from the table.  Accordingly, management\nstations must be prepared to receive tabular information\nfrom agents that corresponds to entries not currently in\nuse.  Proper interpretation of such entries requires\nexamination of the relevant ipNetToMediaType object.\nAs the entries in this table are typically not persistent\nwhen this object is written the entity should not save the\nchange to non-volatile storage.  Note: a stronger\nrequirement is not used because this object was previously\ndefined.",
+                "required": true
+            }
+        },
+        "securitySchemes": {
+            "basicAuth": {
+                "type": "http",
+                "scheme": "basic"
+            }
+        },
+        "schemas": {
+            "data": {
+                "type": "object",
+                "properties": {
+                    "ietf-restconf:data": {
+                        "type": "object",
+                        "description": "This resource represents the combined configuration and state data resources that can be accessed by a client and cannot be created or deleted by the client. See RESTCONF RFC 8040 for further information.",
+                        "x-yang": {
+                            "type": "datastore"
+                        },
+                        "properties": {}
+                    }
+                }
+            },
+            "data-post": {
+                "type": "object",
+                "properties": {
+                    "ipNetToMediaTable:ipNetToMediaTable": {
+                        "description": "The IPv4 Address Translation table used for mapping from\nIPv4 addresses to physical addresses.\nThis table has been deprecated, as a new IP version-neutral\ntable has been added.  It is loosely replaced by the\nipNetToPhysicalTable. (non-presence)",
+                        "type": "object",
+                        "x-yang": {
+                            "type": "container",
+                            "is_presence": "false"
+                        },
+                        "properties": {
+                            "ipNetToMediaEntry": {
+                                "type": "array",
+                                "description": "Each entry contains one IpAddress to `physical' address\nequivalence. (list)",
+                                "x-yang": {
+                                    "type": "list"
+                                },
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ipNetToMediaIfIndex": {
+                                            "description": "The interface on which this entry's equivalence is\neffective. The interface identified by a particular value\nof this index is the same interface as identified by the\nsame value of the IF-MIB's ifIndex.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'. (leaf)",
+                                            "x-yang": {
+                                                "type": "leaf"
+                                            },
+                                            "type": "integer",
+                                            "format": "int32"
+                                        },
+                                        "ipNetToMediaPhysAddress": {
+                                            "description": "The media-dependent `physical' address. This object should\nreturn 0 when this entry is in the 'incomplete' state.\nAs the entries in this table are typically not persistent\nwhen this object is written, the entity should not save the\nchange to non-volatile storage. Note: a stronger\nrequirement is not used because this object was previously\ndefined. (leaf)",
+                                            "x-yang": {
+                                                "type": "leaf"
+                                            },
+                                            "type": "string",
+                                            "format": "string"
+                                        },
+                                        "ipNetToMediaActualAddress": {
+                                            "description": "(leaf)",
+                                            "x-yang": {
+                                                "type": "leaf"
+                                            },
+                                            "type": "integer",
+                                            "format": "int32"
+                                        },
+                                        "ipNetToMediaNetAddress": {
+                                            "description": "The IpAddress corresponding to the media-dependent\n`physical' address.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'. (leaf)",
+                                            "x-yang": {
+                                                "type": "leaf"
+                                            },
+                                            "type": "string",
+                                            "format": "string"
+                                        },
+                                        "ipNetToMediaType": {
+                                            "description": "The type of mapping.\nSetting this object to the value invalid(2) has the effect\nof invalidating the corresponding entry in the\nipNetToMediaTable.  That is, it effectively dis-associates\nthe interface identified with said entry from the mapping\nidentified with said entry.  It is an implementation-\nspecific matter as to whether the agent removes an\ninvalidated entry from the table.  Accordingly, management\nstations must be prepared to receive tabular information\nfrom agents that corresponds to entries not currently in\nuse.  Proper interpretation of such entries requires\nexamination of the relevant ipNetToMediaType object.\nAs the entries in this table are typically not persistent\nwhen this object is written the entity should not save the\nchange to non-volatile storage.  Note: a stronger\nrequirement is not used because this object was previously\ndefined. (leaf)",
+                                            "x-yang": {
+                                                "type": "leaf"
+                                            },
+                                            "type": "string",
+                                            "format": "enumeration",
+                                            "default": "default",
+                                            "enum": [
+                                                "default",
+                                                "invalid",
+                                                "dynamic",
+                                                "static"
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "data-put-patch": {
+                "type": "object",
+                "properties": {
+                    "ietf-restconf:data": {
+                        "description": "",
+                        "type": "object",
+                        "x-yang": {
+                            "type": "datastore"
+                        },
+                        "properties": {
+                            "ipNetToMediaTable:ipNetToMediaTable": {
+                                "description": "The IPv4 Address Translation table used for mapping from\nIPv4 addresses to physical addresses.\nThis table has been deprecated, as a new IP version-neutral\ntable has been added.  It is loosely replaced by the\nipNetToPhysicalTable. (non-presence)",
+                                "type": "object",
+                                "x-yang": {
+                                    "type": "container",
+                                    "is_presence": "false"
+                                },
+                                "properties": {
+                                    "ipNetToMediaEntry": {
+                                        "type": "array",
+                                        "description": "Each entry contains one IpAddress to `physical' address\nequivalence. (list)",
+                                        "x-yang": {
+                                            "type": "list"
+                                        },
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "ipNetToMediaIfIndex": {
+                                                    "description": "The interface on which this entry's equivalence is\neffective. The interface identified by a particular value\nof this index is the same interface as identified by the\nsame value of the IF-MIB's ifIndex.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'. (leaf)",
+                                                    "x-yang": {
+                                                        "type": "leaf"
+                                                    },
+                                                    "type": "integer",
+                                                    "format": "int32"
+                                                },
+                                                "ipNetToMediaPhysAddress": {
+                                                    "description": "The media-dependent `physical' address. This object should\nreturn 0 when this entry is in the 'incomplete' state.\nAs the entries in this table are typically not persistent\nwhen this object is written, the entity should not save the\nchange to non-volatile storage. Note: a stronger\nrequirement is not used because this object was previously\ndefined. (leaf)",
+                                                    "x-yang": {
+                                                        "type": "leaf"
+                                                    },
+                                                    "type": "string",
+                                                    "format": "string"
+                                                },
+                                                "ipNetToMediaActualAddress": {
+                                                    "description": "(leaf)",
+                                                    "x-yang": {
+                                                        "type": "leaf"
+                                                    },
+                                                    "type": "integer",
+                                                    "format": "int32"
+                                                },
+                                                "ipNetToMediaNetAddress": {
+                                                    "description": "The IpAddress corresponding to the media-dependent\n`physical' address.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'. (leaf)",
+                                                    "x-yang": {
+                                                        "type": "leaf"
+                                                    },
+                                                    "type": "string",
+                                                    "format": "string"
+                                                },
+                                                "ipNetToMediaType": {
+                                                    "description": "The type of mapping.\nSetting this object to the value invalid(2) has the effect\nof invalidating the corresponding entry in the\nipNetToMediaTable.  That is, it effectively dis-associates\nthe interface identified with said entry from the mapping\nidentified with said entry.  It is an implementation-\nspecific matter as to whether the agent removes an\ninvalidated entry from the table.  Accordingly, management\nstations must be prepared to receive tabular information\nfrom agents that corresponds to entries not currently in\nuse.  Proper interpretation of such entries requires\nexamination of the relevant ipNetToMediaType object.\nAs the entries in this table are typically not persistent\nwhen this object is written the entity should not save the\nchange to non-volatile storage.  Note: a stronger\nrequirement is not used because this object was previously\ndefined. (leaf)",
+                                                    "x-yang": {
+                                                        "type": "leaf"
+                                                    },
+                                                    "type": "string",
+                                                    "format": "enumeration",
+                                                    "default": "default",
+                                                    "enum": [
+                                                        "default",
+                                                        "invalid",
+                                                        "dynamic",
+                                                        "static"
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "data_ipNetToMediaTable_ipNetToMediaTable": {
+                "type": "object",
+                "properties": {
+                    "ipNetToMediaTable:ipNetToMediaTable": {
+                        "description": "The IPv4 Address Translation table used for mapping from\nIPv4 addresses to physical addresses.\nThis table has been deprecated, as a new IP version-neutral\ntable has been added.  It is loosely replaced by the\nipNetToPhysicalTable. (non-presence)",
+                        "type": "object",
+                        "x-yang": {
+                            "type": "container",
+                            "is_presence": "false"
+                        },
+                        "properties": {
+                            "ipNetToMediaEntry": {
+                                "type": "array",
+                                "description": "Each entry contains one IpAddress to `physical' address\nequivalence. (list)",
+                                "x-yang": {
+                                    "type": "list"
+                                },
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ipNetToMediaIfIndex": {
+                                            "description": "The interface on which this entry's equivalence is\neffective. The interface identified by a particular value\nof this index is the same interface as identified by the\nsame value of the IF-MIB's ifIndex.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'. (leaf)",
+                                            "x-yang": {
+                                                "type": "leaf"
+                                            },
+                                            "type": "integer",
+                                            "format": "int32"
+                                        },
+                                        "ipNetToMediaPhysAddress": {
+                                            "description": "The media-dependent `physical' address. This object should\nreturn 0 when this entry is in the 'incomplete' state.\nAs the entries in this table are typically not persistent\nwhen this object is written, the entity should not save the\nchange to non-volatile storage. Note: a stronger\nrequirement is not used because this object was previously\ndefined. (leaf)",
+                                            "x-yang": {
+                                                "type": "leaf"
+                                            },
+                                            "type": "string",
+                                            "format": "string"
+                                        },
+                                        "ipNetToMediaActualAddress": {
+                                            "description": "(leaf)",
+                                            "x-yang": {
+                                                "type": "leaf"
+                                            },
+                                            "type": "integer",
+                                            "format": "int32"
+                                        },
+                                        "ipNetToMediaNetAddress": {
+                                            "description": "The IpAddress corresponding to the media-dependent\n`physical' address.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'. (leaf)",
+                                            "x-yang": {
+                                                "type": "leaf"
+                                            },
+                                            "type": "string",
+                                            "format": "string"
+                                        },
+                                        "ipNetToMediaType": {
+                                            "description": "The type of mapping.\nSetting this object to the value invalid(2) has the effect\nof invalidating the corresponding entry in the\nipNetToMediaTable.  That is, it effectively dis-associates\nthe interface identified with said entry from the mapping\nidentified with said entry.  It is an implementation-\nspecific matter as to whether the agent removes an\ninvalidated entry from the table.  Accordingly, management\nstations must be prepared to receive tabular information\nfrom agents that corresponds to entries not currently in\nuse.  Proper interpretation of such entries requires\nexamination of the relevant ipNetToMediaType object.\nAs the entries in this table are typically not persistent\nwhen this object is written the entity should not save the\nchange to non-volatile storage.  Note: a stronger\nrequirement is not used because this object was previously\ndefined. (leaf)",
+                                            "x-yang": {
+                                                "type": "leaf"
+                                            },
+                                            "type": "string",
+                                            "format": "enumeration",
+                                            "default": "default",
+                                            "enum": [
+                                                "default",
+                                                "invalid",
+                                                "dynamic",
+                                                "static"
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "data_ipNetToMediaTable_ipNetToMediaTable-post": {
+                "type": "object",
+                "properties": {
+                    "ipNetToMediaTable:ipNetToMediaEntry": {
+                        "type": "array",
+                        "description": "Each entry contains one IpAddress to `physical' address\nequivalence. (list)",
+                        "x-yang": {
+                            "type": "list"
+                        },
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "ipNetToMediaIfIndex": {
+                                    "description": "The interface on which this entry's equivalence is\neffective. The interface identified by a particular value\nof this index is the same interface as identified by the\nsame value of the IF-MIB's ifIndex.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'. (leaf)",
+                                    "x-yang": {
+                                        "type": "leaf"
+                                    },
+                                    "type": "integer",
+                                    "format": "int32"
+                                },
+                                "ipNetToMediaPhysAddress": {
+                                    "description": "The media-dependent `physical' address. This object should\nreturn 0 when this entry is in the 'incomplete' state.\nAs the entries in this table are typically not persistent\nwhen this object is written, the entity should not save the\nchange to non-volatile storage. Note: a stronger\nrequirement is not used because this object was previously\ndefined. (leaf)",
+                                    "x-yang": {
+                                        "type": "leaf"
+                                    },
+                                    "type": "string",
+                                    "format": "string"
+                                },
+                                "ipNetToMediaActualAddress": {
+                                    "description": "(leaf)",
+                                    "x-yang": {
+                                        "type": "leaf"
+                                    },
+                                    "type": "integer",
+                                    "format": "int32"
+                                },
+                                "ipNetToMediaNetAddress": {
+                                    "description": "The IpAddress corresponding to the media-dependent\n`physical' address.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'. (leaf)",
+                                    "x-yang": {
+                                        "type": "leaf"
+                                    },
+                                    "type": "string",
+                                    "format": "string"
+                                },
+                                "ipNetToMediaType": {
+                                    "description": "The type of mapping.\nSetting this object to the value invalid(2) has the effect\nof invalidating the corresponding entry in the\nipNetToMediaTable.  That is, it effectively dis-associates\nthe interface identified with said entry from the mapping\nidentified with said entry.  It is an implementation-\nspecific matter as to whether the agent removes an\ninvalidated entry from the table.  Accordingly, management\nstations must be prepared to receive tabular information\nfrom agents that corresponds to entries not currently in\nuse.  Proper interpretation of such entries requires\nexamination of the relevant ipNetToMediaType object.\nAs the entries in this table are typically not persistent\nwhen this object is written the entity should not save the\nchange to non-volatile storage.  Note: a stronger\nrequirement is not used because this object was previously\ndefined. (leaf)",
+                                    "x-yang": {
+                                        "type": "leaf"
+                                    },
+                                    "type": "string",
+                                    "format": "enumeration",
+                                    "default": "default",
+                                    "enum": [
+                                        "default",
+                                        "invalid",
+                                        "dynamic",
+                                        "static"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress": {
+                "type": "object",
+                "properties": {
+                    "ipNetToMediaTable:ipNetToMediaEntry": {
+                        "type": "array",
+                        "description": "Each entry contains one IpAddress to `physical' address\nequivalence. (list)",
+                        "x-yang": {
+                            "type": "list"
+                        },
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "ipNetToMediaIfIndex": {
+                                    "description": "The interface on which this entry's equivalence is\neffective. The interface identified by a particular value\nof this index is the same interface as identified by the\nsame value of the IF-MIB's ifIndex.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'. (leaf)",
+                                    "x-yang": {
+                                        "type": "leaf"
+                                    },
+                                    "type": "integer",
+                                    "format": "int32"
+                                },
+                                "ipNetToMediaPhysAddress": {
+                                    "description": "The media-dependent `physical' address. This object should\nreturn 0 when this entry is in the 'incomplete' state.\nAs the entries in this table are typically not persistent\nwhen this object is written, the entity should not save the\nchange to non-volatile storage. Note: a stronger\nrequirement is not used because this object was previously\ndefined. (leaf)",
+                                    "x-yang": {
+                                        "type": "leaf"
+                                    },
+                                    "type": "string",
+                                    "format": "string"
+                                },
+                                "ipNetToMediaActualAddress": {
+                                    "description": "(leaf)",
+                                    "x-yang": {
+                                        "type": "leaf"
+                                    },
+                                    "type": "integer",
+                                    "format": "int32"
+                                },
+                                "ipNetToMediaNetAddress": {
+                                    "description": "The IpAddress corresponding to the media-dependent\n`physical' address.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'. (leaf)",
+                                    "x-yang": {
+                                        "type": "leaf"
+                                    },
+                                    "type": "string",
+                                    "format": "string"
+                                },
+                                "ipNetToMediaType": {
+                                    "description": "The type of mapping.\nSetting this object to the value invalid(2) has the effect\nof invalidating the corresponding entry in the\nipNetToMediaTable.  That is, it effectively dis-associates\nthe interface identified with said entry from the mapping\nidentified with said entry.  It is an implementation-\nspecific matter as to whether the agent removes an\ninvalidated entry from the table.  Accordingly, management\nstations must be prepared to receive tabular information\nfrom agents that corresponds to entries not currently in\nuse.  Proper interpretation of such entries requires\nexamination of the relevant ipNetToMediaType object.\nAs the entries in this table are typically not persistent\nwhen this object is written the entity should not save the\nchange to non-volatile storage.  Note: a stronger\nrequirement is not used because this object was previously\ndefined. (leaf)",
+                                    "x-yang": {
+                                        "type": "leaf"
+                                    },
+                                    "type": "string",
+                                    "format": "enumeration",
+                                    "default": "default",
+                                    "enum": [
+                                        "default",
+                                        "invalid",
+                                        "dynamic",
+                                        "static"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaActualAddress": {
+                "type": "object",
+                "properties": {
+                    "ipNetToMediaTable:ipNetToMediaActualAddress": {
+                        "description": "(leaf)",
+                        "x-yang": {
+                            "type": "leaf"
+                        },
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaIfIndex": {
+                "type": "object",
+                "properties": {
+                    "ipNetToMediaTable:ipNetToMediaIfIndex": {
+                        "description": "The interface on which this entry's equivalence is\neffective. The interface identified by a particular value\nof this index is the same interface as identified by the\nsame value of the IF-MIB's ifIndex.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'. (leaf)",
+                        "x-yang": {
+                            "type": "leaf"
+                        },
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaNetAddress": {
+                "type": "object",
+                "properties": {
+                    "ipNetToMediaTable:ipNetToMediaNetAddress": {
+                        "description": "The IpAddress corresponding to the media-dependent\n`physical' address.\nThis object predates the rule limiting index objects to a\nmax access value of 'not-accessible' and so continues to use\na value of 'read-create'. (leaf)",
+                        "x-yang": {
+                            "type": "leaf"
+                        },
+                        "type": "string",
+                        "format": "string"
+                    }
+                }
+            },
+            "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaPhysAddress": {
+                "type": "object",
+                "properties": {
+                    "ipNetToMediaTable:ipNetToMediaPhysAddress": {
+                        "description": "The media-dependent `physical' address. This object should\nreturn 0 when this entry is in the 'incomplete' state.\nAs the entries in this table are typically not persistent\nwhen this object is written, the entity should not save the\nchange to non-volatile storage. Note: a stronger\nrequirement is not used because this object was previously\ndefined. (leaf)",
+                        "x-yang": {
+                            "type": "leaf"
+                        },
+                        "type": "string",
+                        "format": "string"
+                    }
+                }
+            },
+            "data_ipNetToMediaTable_ipNetToMediaTable_ipNetToMediaEntry_ipNetToMediaEntry-ipNetToMediaIfIndex_ipNetToMediaEntry-ipNetToMediaNetAddress_ipNetToMediaType": {
+                "type": "object",
+                "properties": {
+                    "ipNetToMediaTable:ipNetToMediaType": {
+                        "description": "The type of mapping.\nSetting this object to the value invalid(2) has the effect\nof invalidating the corresponding entry in the\nipNetToMediaTable.  That is, it effectively dis-associates\nthe interface identified with said entry from the mapping\nidentified with said entry.  It is an implementation-\nspecific matter as to whether the agent removes an\ninvalidated entry from the table.  Accordingly, management\nstations must be prepared to receive tabular information\nfrom agents that corresponds to entries not currently in\nuse.  Proper interpretation of such entries requires\nexamination of the relevant ipNetToMediaType object.\nAs the entries in this table are typically not persistent\nwhen this object is written the entity should not save the\nchange to non-volatile storage.  Note: a stronger\nrequirement is not used because this object was previously\ndefined. (leaf)",
+                        "x-yang": {
+                            "type": "leaf"
+                        },
+                        "type": "string",
+                        "format": "enumeration",
+                        "default": "default",
+                        "enum": [
+                            "default",
+                            "invalid",
+                            "dynamic",
+                            "static"
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

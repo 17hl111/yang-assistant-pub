@@ -1,0 +1,74 @@
+[
+    {
+        "level": "3.",
+        "path": "mac-address-config/mac-address/string",
+        "keyword": "type",
+        "action": "changed"
+    },
+    {
+        "level": "3.2",
+        "path": "mac-address-config/mac-address/string",
+        "action": "added",
+        "constraint": "regexp-posix",
+        "keyword": "type",
+        "value": "^[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}$|^[0-9A-Fa-f]{4}(\\.[0-9A-Fa-f]{4}){2}$"
+    },
+    {
+        "level": "2.",
+        "path": "port-range/end-port",
+        "keyword": "leaf",
+        "action": "changed"
+    },
+    {
+        "level": "2.2",
+        "path": "port-range/end-port",
+        "action": "changed",
+        "constraint": "must",
+        "keyword": "leaf",
+        "new_value": ". >= ../start-port + 10",
+        "old_value": ". >= ../start-port"
+    },
+    {
+        "level": "2.",
+        "path": "port-range/start-port",
+        "keyword": "leaf",
+        "action": "changed"
+    },
+    {
+        "level": "2.1",
+        "path": "port-range/start-port",
+        "action": "added",
+        "constraint": "must",
+        "keyword": "leaf",
+        "value": ". > 0"
+    },
+    {
+        "level": "2.",
+        "path": "service-limits/max-connections",
+        "keyword": "leaf",
+        "action": "changed"
+    },
+    {
+        "level": "2.2",
+        "path": "service-limits/max-connections",
+        "action": "changed",
+        "constraint": "range",
+        "keyword": "leaf",
+        "new_value": "1..500",
+        "old_value": "1..1000"
+    },
+    {
+        "level": "1.",
+        "path": "user",
+        "keyword": "list",
+        "action": "changed"
+    },
+    {
+        "level": "1.2",
+        "path": "user",
+        "action": "added",
+        "attribute": "privileges",
+        "keyword": "list",
+        "value": "create delete"
+    }
+]

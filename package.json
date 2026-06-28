@@ -1,0 +1,361 @@
+{
+  "name": "yang-lint-ext",
+  "displayName": "YANG Lint",
+  "publisher": "HaiyuLi",
+  "version": "2.0.0",
+  "license": "ISC",
+  "engines": {
+    "vscode": "^1.87.0"
+  },
+  "icon": "images/icon.png",
+  "categories": [
+    "Linters"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/17hl111/yang-lint-ext-new-AI.git"
+  },
+  "keywords": [
+    "yang",
+    "lint",
+    "linter",
+    "network",
+    "schema",
+    "ietf"
+  ],
+  "description": "VS Code extension for linting YANG modules with baseline/create/update rule sets, plus optional AI-powered change risk analysis.",
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:yang",
+    "onCommand:yang.toggleRuleSet",
+    "onCommand:yang.toggleLinting",
+    "onCommand:yang.ai.enterApiKey",
+    "onCommand:yang.ai.chooseModel",
+    "onCommand:yang.ai.explainUpdateRisk",
+    "onCommand:yang.ai.showSummary",
+    "onCommand:yang.diff.generateReport",
+    "onCommand:yang.rules.showAll",
+    "onCommand:oas.generator",
+    "onCommand:oas.rebuildGeneratorImage",
+    "onCommand:oas.stopContainer",
+    "onCommand:oas.openOutputFolder",
+    "onCommand:oas.switchAnnotation",
+    "onCommand:oas.openWatcherLog",
+    "onCommand:Open_YANG_import_UI",
+    "onCommand:yang.openRulesetsFolder",
+    "onCommand:yang.resetRulesetsToDefault",
+    "onCommand:yang.openHelpersFile",
+    "onCommand:yang.openBuiltinHelpers",
+    "onCommand:yang.viewEffectiveHelpers",
+    "onCommand:yang.viewBuiltinHelpers",
+    "onCommand:yang.rulesets.toggleVisibility",
+    "onCommand:yang.rulesets.backupCurrent",
+    "onCommand:yang.commandCenter"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "yang",
+        "aliases": [
+          "YANG"
+        ],
+        "extensions": [
+          ".yang"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "yang.toggleRuleSet",
+        "title": "YANG: Toggle Rule Set"
+      },
+      {
+        "command": "yang.toggleLinting",
+        "title": "YANG: Toggle Linting"
+      },
+      {
+        "command": "yang.ai.enterApiKey",
+        "title": "YANG: Enter AI API key"
+      },
+      {
+        "command": "yang.ai.chooseModel",
+        "title": "YANG: Choose AI models"
+      },
+      {
+        "command": "yang.ai.explainUpdateRisk",
+        "title": "YANG: Explain update risk for this file (AI)"
+      },
+      {
+        "command": "yang.ai.showSummary",
+        "title": "YANG: Show AI change summary"
+      },
+      {
+        "command": "yang.diff.generateReport",
+        "title": "generate YANG diff tool report",
+        "category": "YANG"
+      },
+      {
+        "command": "yang.rules.showAll",
+        "title": "YANG: Show all rules (The Best Common Practice requirement list)"
+      },
+      {
+        "command": "oas.generator",
+        "title": "OAS Generator: Build & Run Watcher"
+      },
+      {
+        "command": "oas.rebuildGeneratorImage",
+        "title": "rebuild OAS GENERATOR image"
+      },
+      {
+        "command": "oas.stopContainer",
+        "title": "OAS Generator: Stop Container"
+      },
+      {
+        "command": "oas.openOutputFolder",
+        "title": "OAS Generator: Open 'output' Folder"
+      },
+      {
+        "command": "oas.switchAnnotation",
+        "title": "OAS Generator: Switch Annotation"
+      },
+      {
+        "command": "oas.openWatcherLog",
+        "title": "OAS Generator: Open Log file"
+      },
+      {
+        "command": "Open_YANG_import_UI",
+        "title": "Open YANG import UI",
+        "category": "YANG"
+      },
+      {
+        "command": "yang.openRulesetsFolder",
+        "title": "YANG: Open Rulesets Folder",
+        "category": "YANG"
+      },
+      {
+        "command": "yang.resetRulesetsToDefault",
+        "title": "YANG: Reset Rulesets to Default",
+        "category": "YANG"
+      },
+      {
+        "command": "yang.openHelpersFile",
+        "title": "YANG: Open Helpers Edit Folder (helper_edit.d)",
+        "category": "YANG"
+      },
+      {
+        "command": "yang.openBuiltinHelpers",
+        "title": "YANG: Open Built-in Helpers",
+        "category": "YANG"
+      },
+      {
+        "command": "yang.viewEffectiveHelpers",
+        "title": "YANG: View Effective Helpers (read-only)",
+        "category": "YANG"
+      },
+      {
+        "command": "yang.viewBuiltinHelpers",
+        "title": "YANG: View Built-in Helpers (read-only)",
+        "category": "YANG"
+      },
+      {
+        "command": "yang.rulesets.toggleVisibility",
+        "title": "YANG: Toggle Rulesets Visibility (Workspace)",
+        "category": "YANG"
+      },
+      {
+        "command": "yang.rulesets.backupCurrent",
+        "title": "YANG: Backup Current Rulesets",
+        "category": "YANG"
+      },
+      {
+        "command": "yang.commandCenter",
+        "title": "YANG: Command Center",
+        "category": "YANG"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "yang.toggleRuleSet",
+          "when": "true"
+        },
+        {
+          "command": "yang.toggleLinting",
+          "when": "true"
+        },
+        {
+          "command": "yang.ai.enterApiKey",
+          "when": "true"
+        },
+        {
+          "command": "yang.ai.chooseModel",
+          "when": "true"
+        },
+        {
+          "command": "yang.ai.explainUpdateRisk",
+          "when": "true"
+        },
+        {
+          "command": "yang.ai.showSummary",
+          "when": "true"
+        },
+        {
+          "command": "yang.diff.generateReport",
+          "when": "true"
+        },
+        {
+          "command": "yang.rules.showAll",
+          "when": "true"
+        },
+        {
+          "command": "oas.generator",
+          "when": "true"
+        },
+        {
+          "command": "oas.rebuildGeneratorImage",
+          "when": "true"
+        },
+        {
+          "command": "oas.stopContainer",
+          "when": "true"
+        },
+        {
+          "command": "oas.openOutputFolder",
+          "when": "true"
+        },
+        {
+          "command": "oas.switchAnnotation",
+          "when": "true"
+        },
+        {
+          "command": "oas.openWatcherLog",
+          "when": "true"
+        },
+        {
+          "command": "Open_YANG_import_UI",
+          "when": "true"
+        },
+        {
+          "command": "yang.openHelpersFile",
+          "when": "true"
+        },
+        {
+          "command": "yang.openBuiltinHelpers",
+          "when": "true"
+        },
+        {
+          "command": "yang.viewEffectiveHelpers",
+          "when": "true"
+        },
+        {
+          "command": "yang.viewBuiltinHelpers",
+          "when": "true"
+        },
+        {
+          "command": "yang.rulesets.toggleVisibility",
+          "when": "true"
+        },
+        {
+          "command": "yang.rulesets.backupCurrent",
+          "when": "true"
+        },
+        {
+          "command": "yang.commandCenter",
+          "when": "true"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "YANG Lint",
+      "properties": {
+        "yangeditor.ruleSet": {
+          "type": "string",
+          "enum": [
+            "baseline",
+            "create",
+            "update"
+          ],
+          "default": "baseline",
+          "description": "Active rule set (baseline | create | update)"
+        },
+        "yangeditor.ruleDir": {
+          "type": "string",
+          "default": ".vscode/yang-lint/rulesets",
+          "description": "Folder containing YAML rule files & schema (relative or absolute; supports file://, ~, $HOME)"
+        },
+        "yangeditor.customHelpersEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable custom helpers.js in the rulesets folder (allows user-defined helper functions to override built-ins)."
+        },
+        "yang.oas.imageName": {
+          "type": "string",
+          "default": "yang-watcher:latest",
+          "description": "OAS generator container image name (e.g. repo/name:tag). Leave default if unsure."
+        },
+        "yang.oas.containerName": {
+          "type": "string",
+          "default": "yang-watcher",
+          "description": "OAS generator container name. Change to avoid conflicts across projects."
+        },
+        "yang.models.sources": {
+          "type": "array",
+          "default": [
+            {
+              "type": "catalog",
+              "baseUrl": "https://www.yangcatalog.org",
+              "name": "YANG Catalog"
+            }
+          ],
+          "description": "Data sources for importing YANG modules. Two kinds of entries are supported: { type: 'local', path, name? } and { type: 'catalog', baseUrl, name? }"
+        },
+        "yang.models.defaultImportDir": {
+          "type": "string",
+          "default": "imported",
+          "description": "Default folder (under the workspace root) used to store imported modules."
+        },
+        "yang.models.cacheTtlHours": {
+          "type": "number",
+          "default": 1,
+          "description": "Catalog search cache TTL (hours)."
+        },
+        "yang.ai.baseUrl": {
+          "type": "string",
+          "default": "https://api.openai.com",
+          "description": "Base URL of the AI service used for AI change summaries. Must be an OpenAI-compatible API exposing /v1/models and /v1/chat/completions. Change this to use any compatible provider."
+        }
+      }
+    }
+  },
+  "extensionPack": [
+    "marko2276.yang"
+  ],
+  "extensionDependencies": [
+    "marko2276.yang"
+  ],
+  "scripts": {
+    "watch": "tsc -w -p ./",
+    "compile": "tsc -p ./",
+    "package": "npm install && npm run compile && npm prune --omit=dev && vsce package --baseImagesUrl https://raw.githubusercontent.com/17hl111/yang-lint-ext-new-AI/dev/ --baseContentUrl https://github.com/17hl111/yang-lint-ext-new-AI/blob/dev/",
+    "publish:patch": "npm install && npm run compile && npm prune --omit=dev && vsce publish patch --baseImagesUrl https://raw.githubusercontent.com/17hl111/yang-lint-ext-new-AI/dev/ --baseContentUrl https://github.com/17hl111/yang-lint-ext-new-AI/blob/dev/",
+    "update_extension_local": "npm install && npm run compile && vsce package && code --install-extension *.vsix --force"
+  },
+  "devDependencies": {
+    "@types/jexl": "^2.0.1",
+    "@types/js-yaml": "^4.0.9",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.11.17",
+    "@types/vscode": "^1.87.0",
+    "@vscode/test-electron": "^2.4.3",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "ajv": "^8.12.0",
+    "jexl": "^2.3.0",
+    "js-yaml": "^4.1.1",
+    "vscode-languageclient": "^9.0.1",
+    "vscode-languageserver": "^9.0.0",
+    "vscode-languageserver-textdocument": "^1.0.1"
+  }
+}
