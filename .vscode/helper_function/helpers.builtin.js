@@ -451,27 +451,27 @@ function extractRevisionSignature(file) {
  * Node-based module name validator (for multiple module statements).
  * If the node is not a module header, returns true to avoid false positives.
  */
-function moduleNameHasABCPrefixNode(node) {
+function moduleNameHasTelusPrefixNode(node) {
     if (!node || node.kind !== 'module-header')
         return true;
     const raw = String(node.name ?? '').trim();
     const name = stripQuotes(raw);
     if (!name)
         return true;
-    return name.startsWith('ABC-') || name.startsWith('ABC-');
+    return name.startsWith('tinaa-') || name.startsWith('telus-');
 }
 /**
  * Node-based namespace validator (for multiple namespace statements).
  * If the node is not a namespace, returns true to avoid false positives.
  */
-function namespaceStartsWithExpectedNode(node) {
+function namespaceStartsWithTinaaNode(node) {
     if (!node || node.kind !== 'namespace')
         return true;
     const raw = String(node.name ?? '').trim();
     const ns = stripQuotes(raw);
     if (!ns)
         return true;
-    return ns.startsWith('https://example.com/yang');
+    return ns.startsWith('https://tinaa.telus.com');
 }
 function findNearestModuleHeaderLine(file, fromLine) {
     for (let i = fromLine; i >= 0; i--) {
@@ -496,9 +496,9 @@ function getModuleNameForLine(file, line) {
 function getAugDevModeForLine(file, line) {
     const name = getModuleNameForLine(file, line);
     if (name) {
-        if (name.startsWith('ABC-aug'))
+        if (name.startsWith('tinaa-aug'))
             return 'aug';
-        if (name.startsWith('ABC-dev'))
+        if (name.startsWith('tinaa-dev'))
             return 'dev';
     }
     if (isAugModuleFile(file))
@@ -524,10 +524,10 @@ function isTopLevelStatementInModule(file, moduleLine, targetLine) {
     return depth === 1;
 }
 /**
- * Validate that the module prefix starts with "ABC-".
+ * Validate that the module prefix starts with "telus-".
  * Ignores non-module-level prefix statements.
  */
-function modulePrefixHasABCPrefixNode(node, file) {
+function modulePrefixHasTelusPrefixNode(node, file) {
     if (!node || node.kind !== 'prefix')
         return true;
     if (typeof node.line !== 'number')
@@ -541,7 +541,7 @@ function modulePrefixHasABCPrefixNode(node, file) {
     const name = stripQuotes(raw);
     if (!name)
         return true;
-    return name.startsWith('ABC-');
+    return name.startsWith('telus-');
 }
 /* ----------------- aug/dev module naming ----------------- */
 /**
@@ -574,7 +574,7 @@ function isDevModuleFile(file) {
 }
 /**
  * For aug/dev files, enforce module name prefix rules.
- * Requires "ABC-aug" for aug files and "ABC-dev" for dev files.
+ * Requires "tinaa-aug" for aug files and "tinaa-dev" for dev files.
  * Missing module name is treated as invalid.
  */
 /**
@@ -592,8 +592,8 @@ function strictAugDevModuleNameBadNode(node, file) {
     if (!name)
         return true;
     if (isAug)
-        return !name.startsWith('ABC-aug');
-    return !name.startsWith('ABC-dev');
+        return !name.startsWith('tinaa-aug');
+    return !name.startsWith('tinaa-dev');
 }
 /**
  * For aug/dev files, enforce namespace URL prefixes.
@@ -616,13 +616,13 @@ function strictAugDevNamespaceBadNode(node, file) {
     if (!ns)
         return true;
     if (mode === 'aug')
-        return !ns.startsWith('https://example.com/yang/aug');
-    return !ns.startsWith('https://example.com/yang/dev');
+        return !ns.startsWith('https://tinaa.telus.com/yang/aug');
+    return !ns.startsWith('https://tinaa.telus.com/yang/dev');
 }
 /**
  * Validate the module-level prefix for aug/dev modules.
  * Only checks the prefix statement on the module header line.
- * Requires "ABC-aug" or "ABC-dev" depending on file type.
+ * Requires "telus-aug" or "telus-dev" depending on file type.
  */
 function augDevPrefixNamingBad(node, file) {
     if (!node || node.kind !== 'prefix')
@@ -642,8 +642,8 @@ function augDevPrefixNamingBad(node, file) {
     if (!name)
         return true;
     if (mode === 'aug')
-        return !name.startsWith('ABC-aug');
-    return !name.startsWith('ABC-dev');
+        return !name.startsWith('telus-aug');
+    return !name.startsWith('telus-dev');
 }
 /* ----------------- Node-based block / parent lookup ----------------- */
 /**
@@ -1601,9 +1601,9 @@ function shellRootMissingDescription(node, file) {
 /* ----------------- Export helpers ----------------- */
 exports.coreHelpers = {
     moduleHeaderFieldsOkNode,
-    moduleNameHasABCPrefixNode,
-    namespaceStartsWithExpectedNode,
-    modulePrefixHasABCPrefixNode,
+    moduleNameHasTelusPrefixNode,
+    namespaceStartsWithTinaaNode,
+    modulePrefixHasTelusPrefixNode,
     strictAugDevModuleNameBadNode,
     strictAugDevNamespaceBadNode,
     augDevPrefixNamingBad,
